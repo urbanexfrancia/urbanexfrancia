@@ -1,6 +1,11 @@
 (() => {
     'use strict';
     const entries = [
+        ["Su marketplace de negocios,","Votre guide des commerces,","Your guide to local businesses,"],
+        ["servicios, gastronomía,","services, restaurants,","services, dining,"],
+        ["turismo y experiencias.","tourisme et expériences.","tourism and experiences."],
+        ["Tu marketplace de negocios, servicios, gastronomía, turismo y","Votre guide des commerces, services, restaurants, tourisme et","Your guide to local businesses, services, dining, tourism and"],
+        ["experiencias.","expériences.","experiences."],
   [
     "Toda Francia",
     "Toute la France",
