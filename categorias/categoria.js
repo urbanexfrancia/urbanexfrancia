@@ -1,43 +1,43 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const SUPABASE_URL = 'https://mlkynawsjqmawgxeuvks.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_UyYcTuSIaLDbaD73wvwOfA_TbyFlRNv';
+const SUPABASE_URL = 'https://dquvhvzifbpavzkdpvqq.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_nZC-1_Sdwp2U7skIh8ZsXQ_sje2e89b';
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const VISUALS = {
     'alojamiento': {
         title: 'ALOJAMIENTO',
-        subtitle: 'HOTELES, HOSTALES Y CABAÑAS PARA DESCANSAR EN LOJA',
+        subtitle: 'HOTELES, HOSTALES Y CABAÑAS PARA DESCANSAR EN FRANCIA',
         search: '¿Qué hotel, hostal o alojamiento busca?',
         image: '../imagenes/Turismo.png'
     },
     'comercio': {
         title: 'COMERCIO',
-        subtitle: 'TIENDAS, PRODUCTOS Y NEGOCIOS COMERCIALES DE LOJA',
+        subtitle: 'TIENDAS, PRODUCTOS Y NEGOCIOS COMERCIALES DE FRANCIA',
         search: '¿Qué tienda, producto o comercio busca?',
         image: '../imagenes/Comercio.png'
     },
     'comida y bebida': {
         title: 'GASTRONOMÍA',
-        subtitle: 'RESTAURANTES, CAFETERÍAS Y SABORES DE LOJA EN UN SOLO LUGAR',
+        subtitle: 'RESTAURANTES, CAFETERÍAS Y SABORES DE FRANCIA EN UN SOLO LUGAR',
         search: '¿Qué restaurante, cafetería o plato busca?',
         image: '../imagenes/Gastronomía.png'
     },
     'entretenimiento': {
         title: 'ENTRETENIMIENTO',
-        subtitle: 'DIVERSIÓN, EXPERIENCIAS Y ESPACIOS DE OCIO EN LOJA',
+        subtitle: 'DIVERSIÓN, EXPERIENCIAS Y ESPACIOS DE OCIO EN FRANCIA',
         search: '¿Qué actividad, evento o entretenimiento busca?',
         image: '../imagenes/Entretenimiento.png'
     },
     'salud y bienestar': {
         title: 'SALUD Y BIENESTAR',
-        subtitle: 'SALUD, CUIDADO PERSONAL Y BIENESTAR EN LOJA',
+        subtitle: 'SALUD, CUIDADO PERSONAL Y BIENESTAR EN FRANCIA',
         search: '¿Qué servicio de salud o bienestar busca?',
         image: '../imagenes/Salud.png'
     },
     'servicios': {
         title: 'SERVICIOS',
-        subtitle: 'SERVICIOS PROFESIONALES Y TÉCNICOS DE LOJA',
+        subtitle: 'SERVICIOS PROFESIONALES Y TÉCNICOS DE FRANCIA',
         search: '¿Qué servicio profesional o técnico busca?',
         image: '../imagenes/Servicios.png'
     }
@@ -111,8 +111,8 @@ function resolveRootCategory(parameter) {
 
 function urbanexTimedBoulevardImage() {
     const mobile = window.matchMedia('(max-width: 720px)').matches;
-    const parts = new Intl.DateTimeFormat('es-EC', {
-        timeZone: 'America/Guayaquil',
+    const parts = new Intl.DateTimeFormat('fr-FR', {
+        timeZone: 'Europe/Paris',
         hour: '2-digit',
         hourCycle: 'h23'
     }).formatToParts(new Date());
@@ -128,7 +128,7 @@ function visualForRoot(root) {
 
     return {
         title: root?.display_title || preset.title || String(root?.name || 'Categoría').toUpperCase(),
-        subtitle: root?.subtitle || preset.subtitle || 'TODOS LOS COMERCIOS DE LOJA EN UN SOLO LUGAR',
+        subtitle: root?.subtitle || preset.subtitle || 'TODOS LOS COMERCIOS DE FRANCIA EN UN SOLO LUGAR',
         search: root?.search_placeholder || preset.search || '¿Qué producto o servicio busca?',
         image: urbanexTimedBoulevardImage()
     };
@@ -201,9 +201,9 @@ function getRating(business) {
     ) / reviews.length;
 }
 
-function ecuadorNow() {
+function franceNow() {
     const parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/Guayaquil',
+        timeZone: 'Europe/Paris',
         weekday: 'short',
         hour: '2-digit',
         minute: '2-digit',
@@ -223,7 +223,7 @@ function isOpenNow(business) {
     const hours = business.business_hours || [];
     if (!hours.length) return false;
 
-    const now = ecuadorNow();
+    const now = franceNow();
     const row = hours.find(item =>
         Number(item.day_of_week) === now.day &&
         item.is_closed !== true

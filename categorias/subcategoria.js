@@ -1,7 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const SUPABASE_URL = 'https://vrnnlyjwenupkaetaogw.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_ftfKaU4gg1csyZ0fGXW2Og_YOOLt9G7';
+const SUPABASE_URL = 'https://dquvhvzifbpavzkdpvqq.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_nZC-1_Sdwp2U7skIh8ZsXQ_sje2e89b';
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const ROOT_IMAGES = {
@@ -166,8 +166,8 @@ function rootBackground() {
     const mediaGrande = window.matchMedia('(min-width: 1025px)');
     const mediaMediana = window.matchMedia('(min-width: 721px) and (max-width: 1024px)');
 
-    const parts = new Intl.DateTimeFormat('es-EC', {
-        timeZone: 'America/Guayaquil',
+    const parts = new Intl.DateTimeFormat('fr-FR', {
+        timeZone: 'Europe/Paris',
         hour: '2-digit',
         hourCycle: 'h23'
     }).formatToParts(new Date());
@@ -240,13 +240,13 @@ function cardHtml(business) {
     const status = statusText(business);
     const address = business.address
         ? esc(business.address)
-        : esc(business.city || 'Loja, Ecuador');
+        : esc(business.city || 'París, Francia');
     const description = esc(
         business.description ||
         business.short_description ||
         `Negocio especializado en ${currentSub.name}.`
     );
-    const city = esc(business.city || 'Loja');
+    const city = esc(business.city || 'Francia');
 
     return `
         <a class="ux-card" href="${esc(businessLink(business))}"

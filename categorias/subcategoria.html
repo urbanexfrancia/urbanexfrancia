@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="fr">
 <head>
+<script src="../assets/js/france-geography.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script id="urbanex-subcategory-hourly-background">
@@ -28,9 +30,9 @@
   const mediaMediana = window.matchMedia('(min-width: 721px) and (max-width: 1024px)');
   const mediaPequena = window.matchMedia('(max-width: 720px)');
 
-  function horaEcuador(){
-    const partes = new Intl.DateTimeFormat('es-EC', {
-      timeZone:'America/Guayaquil',
+  function horaFrance(){
+    const partes = new Intl.DateTimeFormat('fr-FR', {
+      timeZone:'Europe/Paris',
       hour:'2-digit',
       hourCycle:'h23'
     }).formatToParts(new Date());
@@ -51,7 +53,7 @@
   }
 
   function rutaActual(){
-    return imagenes[tamanoActual()][franja(horaEcuador())];
+    return imagenes[tamanoActual()][franja(horaFrance())];
   }
 
   function aplicar(){
@@ -6267,6 +6269,7 @@ html, body, .ux-app {
     background-image: linear-gradient(180deg,rgba(20,43,61,.08),rgba(20,43,61,.16)) !important;
 }
 </style>
+<script src="../assets/js/france-language.js" defer></script>
 </head>
 <body>
 <header class="header-top">
@@ -6299,7 +6302,7 @@ html, body, .ux-app {
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"></path>
         </svg>
-        <span id="locationPickerLabel">Todo Ecuador</span>
+        <span id="locationPickerLabel">Toda Francia</span>
         <span class="location-picker-chevron" aria-hidden="true">⌄</span>
       </button>
 
@@ -6307,13 +6310,13 @@ html, body, .ux-app {
         <div class="location-picker-title">¿Dónde desea buscar?</div>
 
         <label class="location-picker-field" for="provinceSelect">
-          <span>Provincia</span>
-          <select id="provinceSelect" aria-label="Seleccionar provincia"></select>
+          <span>Departamento</span>
+          <select id="provinceSelect" aria-label="Seleccionar departamento"></select>
         </label>
 
         <label class="location-picker-field" for="citySelect">
           <span>Ciudad / cantón</span>
-          <select id="citySelect" aria-label="Seleccionar ciudad o cantón"></select>
+          <select id="citySelect" aria-label="Seleccionar comuna"></select>
         </label>
 
         <div class="location-picker-actions">
@@ -6749,8 +6752,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const now = function () {
     try {
-      const parts = new Intl.DateTimeFormat("es-EC", {
-        timeZone: "America/Guayaquil",
+      const parts = new Intl.DateTimeFormat("fr-FR", {
+        timeZone: "Europe/Paris",
         weekday: "long",
         hour: "2-digit",
         minute: "2-digit",

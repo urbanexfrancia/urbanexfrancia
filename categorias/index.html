@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="fr">
 <head>
+<script src="../assets/js/france-geography.js"></script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="documentTitle">Urbanex - Categoría</title>
-    <link rel="icon" type="image/png" href="/imagenes/log.png">
+    <link rel="icon" type="image/png" href="../imagenes/log.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://vrnnlyjwenupkaetaogw.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://dquvhvzifbpavzkdpvqq.supabase.co" crossorigin>
     <link rel="preconnect" href="https://esm.sh" crossorigin>
     <link rel="modulepreload" href="https://esm.sh/@supabase/supabase-js@2">
     <script id="urbanex-category-hourly-preload">
 (function(){
     const mobile = window.matchMedia('(max-width: 720px)').matches;
-    const parts = new Intl.DateTimeFormat('es-EC',{timeZone:'America/Guayaquil',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    const parts = new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
     const hourPart = parts.find(p => p.type === 'hour');
     const hour = hourPart ? Number(hourPart.value) : new Date().getHours();
     const period = hour >= 7 && hour < 13 ? 'mañana' : (hour >= 13 && hour < 19 ? 'tarde' : 'noche');
@@ -384,13 +386,13 @@ html, body { height: 100% !important; overflow: hidden !important; }
 
 
     <!-- PWA -->
-    <link rel="manifest" href="/manifest.json">
+    <link rel="manifest" href="../manifest.json">
     <meta name="theme-color" content="#e5c158">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Urbanex">
-    <link rel="apple-touch-icon" href="/imagenes/logo.png">
+    <link rel="apple-touch-icon" href="../imagenes/logo.png">
 
 <style>
 /* === UX_BOULEVARD_ONLY_FIXED_BARS START === */
@@ -1095,7 +1097,7 @@ body {
 
 
 <style id="urbanex-province-city-picker-v1">
-/* ÚNICO CAMBIO: selector de provincia y ciudad/cantón. */
+/* ÚNICO CAMBIO: selector de departamento y comuna. */
 .location-picker{
     position:relative;
     flex:0 0 auto;
@@ -7142,6 +7144,7 @@ html, body {
     transform: none !important;
 }
 </style>
+<script src="../assets/js/france-language.js" defer></script>
 </head>
 <body>
 
@@ -7171,7 +7174,7 @@ html, body {
                     aria-controls="locationPickerPanel"
                 >
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                    <span id="locationPickerLabel">Todo Ecuador</span>
+                    <span id="locationPickerLabel">Toda Francia</span>
                     <span class="location-picker-chevron" aria-hidden="true">⌄</span>
                 </button>
 
@@ -7179,13 +7182,13 @@ html, body {
                     <div class="location-picker-title">¿Dónde desea buscar?</div>
 
                     <label class="location-picker-field" for="provinceSelect">
-                        <span>Provincia</span>
-                        <select id="provinceSelect" aria-label="Seleccionar provincia"></select>
+                        <span>Departamento</span>
+                        <select id="provinceSelect" aria-label="Seleccionar departamento"></select>
                     </label>
 
                     <label class="location-picker-field" for="citySelect">
                         <span>Ciudad / cantón</span>
-                        <select id="citySelect" aria-label="Seleccionar ciudad o cantón"></select>
+                        <select id="citySelect" aria-label="Seleccionar comuna"></select>
                     </label>
 
                     <div class="location-picker-actions">
@@ -7333,7 +7336,7 @@ html, body {
         </header>
 
         <div class="uxd-summary">
-            <span>Mostrando negocios en <strong id="directoryLocationLabel">Todo Ecuador</strong></span>
+            <span>Mostrando negocios en <strong id="directoryLocationLabel">Toda Francia</strong></span>
             <span class="uxd-summary-count" id="directoryVisibleCount">0 resultados</span>
         </div>
 
@@ -7352,7 +7355,7 @@ html, body {
 
 <footer class="pie-pagina"><p>&copy; <span id="currentYear"></span> Urbanex. Desarrollado por <a href="https://neodat.net" target="_blank" rel="noopener noreferrer">NeoDat Consultores</a>.</p></footer>
 
-<script src="/urbanex-location.js?v=address"></script>
+<script src="../urbanex-location.js?v=address"></script>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
@@ -7379,8 +7382,8 @@ window.openCategoryPage = (url) => {
     window.location.href = url;
 };
 
-const SUPABASE_URL      = 'https://vrnnlyjwenupkaetaogw.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_ftfKaU4gg1csyZ0fGXW2Og_YOOLt9G7';
+const SUPABASE_URL      = 'https://dquvhvzifbpavzkdpvqq.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_nZC-1_Sdwp2U7skIh8ZsXQ_sje2e89b';
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // ── Estado ────────────────────────────────────────────────────
@@ -7490,8 +7493,8 @@ function filterBusinessesToCurrentRoot(rows) {
 
 function urbanexTimedBoulevardImage() {
     const mobile = window.matchMedia('(max-width: 720px)').matches;
-    const parts = new Intl.DateTimeFormat('es-EC', {
-        timeZone: 'America/Guayaquil',
+    const parts = new Intl.DateTimeFormat('fr-FR', {
+        timeZone: 'Europe/Paris',
         hour: '2-digit',
         hourCycle: 'h23'
     }).formatToParts(new Date());
@@ -7671,296 +7674,18 @@ function hasPromo(promos) {
 
 
 // ── Ubicación y destacados responsive ─────────────────────────
-const ECUADOR_PROVINCE_CANTONS = {
-    "Azuay": [
-        "Cuenca",
-        "Camilo Ponce Enríquez",
-        "Chordeleg",
-        "El Pan",
-        "Girón",
-        "Guachapala",
-        "Gualaceo",
-        "Nabón",
-        "Oña",
-        "Paute",
-        "Pucará",
-        "San Fernando",
-        "Santa Isabel",
-        "Sevilla de Oro",
-        "Sígsig"
-    ],
-    "Bolívar": [
-        "Guaranda",
-        "Caluma",
-        "Chillanes",
-        "Chimbo",
-        "Echeandía",
-        "Las Naves",
-        "San Miguel"
-    ],
-    "Cañar": [
-        "Azogues",
-        "Biblián",
-        "Cañar",
-        "Déleg",
-        "El Tambo",
-        "La Troncal",
-        "Suscal"
-    ],
-    "Carchi": [
-        "Tulcán",
-        "Bolívar",
-        "Espejo",
-        "Mira",
-        "Montúfar",
-        "San Pedro de Huaca"
-    ],
-    "Chimborazo": [
-        "Riobamba",
-        "Alausí",
-        "Chambo",
-        "Chunchi",
-        "Colta",
-        "Cumandá",
-        "Guamote",
-        "Guano",
-        "Pallatanga",
-        "Penipe"
-    ],
-    "Cotopaxi": [
-        "Latacunga",
-        "La Maná",
-        "Pangua",
-        "Pujilí",
-        "Salcedo",
-        "Saquisilí",
-        "Sigchos"
-    ],
-    "El Oro": [
-        "Machala",
-        "Arenillas",
-        "Atahualpa",
-        "Balsas",
-        "Chilla",
-        "El Guabo",
-        "Huaquillas",
-        "Las Lajas",
-        "Marcabelí",
-        "Pasaje",
-        "Piñas",
-        "Portovelo",
-        "Santa Rosa",
-        "Zaruma"
-    ],
-    "Esmeraldas": [
-        "Esmeraldas",
-        "Atacames",
-        "Eloy Alfaro",
-        "Muisne",
-        "Quinindé",
-        "Rioverde",
-        "San Lorenzo"
-    ],
-    "Galápagos": [
-        "San Cristóbal",
-        "Isabela",
-        "Santa Cruz"
-    ],
-    "Guayas": [
-        "Guayaquil",
-        "Alfredo Baquerizo Moreno",
-        "Balao",
-        "Balzar",
-        "Colimes",
-        "Coronel Marcelino Maridueña",
-        "Daule",
-        "Durán",
-        "El Empalme",
-        "El Triunfo",
-        "General Antonio Elizalde",
-        "Isidro Ayora",
-        "Lomas de Sargentillo",
-        "Milagro",
-        "Naranjal",
-        "Naranjito",
-        "Nobol",
-        "Palestina",
-        "Pedro Carbo",
-        "Playas",
-        "Salitre",
-        "Samborondón",
-        "Santa Lucía",
-        "Simón Bolívar",
-        "Yaguachi"
-    ],
-    "Imbabura": [
-        "Ibarra",
-        "Antonio Ante",
-        "Cotacachi",
-        "Otavalo",
-        "Pimampiro",
-        "San Miguel de Urcuquí"
-    ],
-    "Loja": [
-        "Loja",
-        "Calvas",
-        "Catamayo",
-        "Celica",
-        "Chaguarpamba",
-        "Espíndola",
-        "Gonzanamá",
-        "Macará",
-        "Olmedo",
-        "Paltas",
-        "Pindal",
-        "Puyango",
-        "Quilanga",
-        "Saraguro",
-        "Sozoranga",
-        "Zapotillo"
-    ],
-    "Los Ríos": [
-        "Babahoyo",
-        "Baba",
-        "Buena Fe",
-        "Mocache",
-        "Montalvo",
-        "Palenque",
-        "Pueblo Viejo",
-        "Quevedo",
-        "Quinsaloma",
-        "Urdaneta",
-        "Valencia",
-        "Ventanas",
-        "Vinces"
-    ],
-    "Manabí": [
-        "Portoviejo",
-        "24 de Mayo",
-        "Bolívar",
-        "Chone",
-        "El Carmen",
-        "Flavio Alfaro",
-        "Jama",
-        "Jaramijó",
-        "Jipijapa",
-        "Junín",
-        "Manta",
-        "Montecristi",
-        "Olmedo",
-        "Paján",
-        "Pedernales",
-        "Pichincha",
-        "Puerto López",
-        "Rocafuerte",
-        "San Vicente",
-        "Santa Ana",
-        "Sucre",
-        "Tosagua"
-    ],
-    "Morona Santiago": [
-        "Morona",
-        "Gualaquiza",
-        "Huamboya",
-        "Limón Indanza",
-        "Logroño",
-        "Pablo Sexto",
-        "Palora",
-        "San Juan Bosco",
-        "Santiago",
-        "Sucúa",
-        "Taisha",
-        "Tiwintza"
-    ],
-    "Napo": [
-        "Tena",
-        "Archidona",
-        "Carlos Julio Arosemena Tola",
-        "El Chaco",
-        "Quijos"
-    ],
-    "Orellana": [
-        "Francisco de Orellana",
-        "Aguarico",
-        "La Joya de los Sachas",
-        "Loreto"
-    ],
-    "Pastaza": [
-        "Pastaza",
-        "Arajuno",
-        "Mera",
-        "Santa Clara"
-    ],
-    "Pichincha": [
-        "Quito",
-        "Cayambe",
-        "Mejía",
-        "Pedro Moncayo",
-        "Pedro Vicente Maldonado",
-        "Puerto Quito",
-        "Rumiñahui",
-        "San Miguel de los Bancos"
-    ],
-    "Santa Elena": [
-        "Santa Elena",
-        "La Libertad",
-        "Salinas"
-    ],
-    "Santo Domingo de los Tsáchilas": [
-        "Santo Domingo",
-        "La Concordia"
-    ],
-    "Sucumbíos": [
-        "Lago Agrio",
-        "Cascales",
-        "Cuyabeno",
-        "Gonzalo Pizarro",
-        "Putumayo",
-        "Shushufindi",
-        "Sucumbíos"
-    ],
-    "Tungurahua": [
-        "Ambato",
-        "Baños de Agua Santa",
-        "Cevallos",
-        "Mocha",
-        "Patate",
-        "Quero",
-        "San Pedro de Pelileo",
-        "Santiago de Píllaro",
-        "Tisaleo"
-    ],
-    "Zamora Chinchipe": [
-        "Zamora",
-        "Centinela del Cóndor",
-        "Chinchipe",
-        "El Pangui",
-        "Nangaritza",
-        "Palanda",
-        "Paquisha",
-        "Yacuambi",
-        "Yantzaza"
-    ]
-};
+const FRANCE_PROVINCE_CANTONS = window.urbanexFranceDepartments;
 
-const ECUADOR_CITY_ALIASES = {
-    "macas": "Morona Santiago",
-    "nueva loja": "Sucumbíos",
-    "coca": "Orellana",
-    "puerto francisco de orellana": "Orellana",
-    "puyo": "Pastaza",
-    "quito distrito metropolitano": "Pichincha",
-    "santo domingo de los colorados": "Santo Domingo de los Tsáchilas"
-};
+const FRANCE_CITY_ALIASES = {};
 
 function normalizeLocationName(value) {
     const text = String(value || '').trim().replace(/\s+/g, ' ');
     if (!text) return '';
 
     return text
-        .toLocaleLowerCase('es-EC')
+        .toLocaleLowerCase('fr-FR')
         .split(' ')
-        .map(word => word ? word.charAt(0).toLocaleUpperCase('es-EC') + word.slice(1) : '')
+        .map(word => word ? word.charAt(0).toLocaleUpperCase('fr-FR') + word.slice(1) : '')
         .join(' ');
 }
 
@@ -7968,17 +7693,17 @@ function locationKey(value) {
     return normalizeLocationName(value)
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
-        .toLocaleLowerCase('es-EC');
+        .toLocaleLowerCase('fr-FR');
 }
 
-const ECUADOR_CITY_PROVINCE = (() => {
+const FRANCE_CITY_PROVINCE = (() => {
     const map = new Map();
 
-    Object.entries(ECUADOR_PROVINCE_CANTONS).forEach(([province, cantons]) => {
+    Object.entries(FRANCE_PROVINCE_CANTONS).forEach(([province, cantons]) => {
         cantons.forEach(canton => map.set(locationKey(canton), province));
     });
 
-    Object.entries(ECUADOR_CITY_ALIASES).forEach(([city, province]) => {
+    Object.entries(FRANCE_CITY_ALIASES).forEach(([city, province]) => {
         map.set(locationKey(city), province);
     });
 
@@ -7986,11 +7711,11 @@ const ECUADOR_CITY_PROVINCE = (() => {
 })();
 
 function businessCity(business) {
-    return normalizeLocationName(business?.city || 'Loja') || 'Loja';
+    return normalizeLocationName(business?.city || '');
 }
 
 function provinceForCity(city) {
-    return ECUADOR_CITY_PROVINCE.get(locationKey(city)) || '';
+    return FRANCE_CITY_PROVINCE.get(locationKey(city)) || '';
 }
 
 function businessMatchesLocation(business) {
@@ -8005,12 +7730,12 @@ function populateProvinceOptions() {
     const select = document.getElementById('provinceSelect');
     if (!select) return;
 
-    const provinces = Object.keys(ECUADOR_PROVINCE_CANTONS).sort((a, b) =>
+    const provinces = Object.keys(FRANCE_PROVINCE_CANTONS).sort((a, b) =>
         a.localeCompare(b, 'es', { sensitivity: 'base' })
     );
 
     select.innerHTML = [
-        '<option value="__all__">Todo Ecuador</option>',
+        '<option value="__all__">Toda Francia</option>',
         ...provinces.map(province => `<option value="${esc(province)}">${esc(province)}</option>`)
     ].join('');
 
@@ -8022,17 +7747,17 @@ function populateCityOptions(province, preferredCity = '__province__') {
     if (!select) return;
 
     if (province === '__all__') {
-        select.innerHTML = '<option value="__all__">Todo Ecuador</option>';
+        select.innerHTML = '<option value="__all__">Toda Francia</option>';
         select.value = '__all__';
         select.disabled = true;
         return;
     }
 
     select.disabled = false;
-    const cantons = ECUADOR_PROVINCE_CANTONS[province] || [];
+    const cantons = FRANCE_PROVINCE_CANTONS[province] || [];
 
     select.innerHTML = [
-        `<option value="__province__">Toda la provincia de ${esc(province)}</option>`,
+        `<option value="__province__">Toda la departamento de ${esc(province)}</option>`,
         ...cantons.map(canton => `<option value="${esc(canton)}">${esc(canton)}</option>`)
     ].join('');
 
@@ -8041,9 +7766,9 @@ function populateCityOptions(province, preferredCity = '__province__') {
 }
 
 function currentLocationLabel() {
-    if (activeProvince === '__all__') return 'Todo Ecuador';
+    if (activeProvince === '__all__') return 'Toda Francia';
     if (activeLocation === '__province__') return activeProvince;
-    if (locationKey(activeLocation) === locationKey(activeProvince)) return `${activeLocation}, Ecuador`;
+    if (locationKey(activeLocation) === locationKey(activeProvince)) return `${activeLocation}, Francia`;
     return `${activeLocation}, ${activeProvince}`;
 }
 
@@ -9679,7 +9404,7 @@ document.addEventListener('keydown', e => {
 
 
 <div id="pwa-banner">
-    <img src="/imagenes/logo.png" alt="Urbanex">
+    <img src="../imagenes/logo.png" alt="Urbanex">
     <div id="pwa-banner-text">
         <strong>Instalar Urbanex</strong>
         <span>Acceda rápido desde su pantalla de inicio</span>
@@ -9728,7 +9453,7 @@ window.addEventListener('appinstalled', () => {
 
 
 <div id="uxFinalPwaInstall" class="ux-final-pwa-install" hidden>
-  <img src="/imagenes/Urba4.png" alt="Urbanex">
+  <img src="../imagenes/Urba4.png" alt="Urbanex">
   <div class="ux-final-pwa-info">
     <strong>Instalar Urbanex</strong>
     <span id="uxFinalPwaText">Acceda rápido desde su pantalla de inicio.</span>
@@ -9760,7 +9485,7 @@ window.addEventListener('appinstalled', () => {
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js')
+      navigator.serviceWorker.register('../sw.js')
         .catch(error => console.warn('Urbanex Service Worker:', error));
     });
   }
