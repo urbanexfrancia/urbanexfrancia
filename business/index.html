@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="fr">
 <head>
+<script src="../assets/js/france-geography.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f7f3e9">
@@ -9,7 +11,7 @@
 <link rel="icon" type="image/png" href="../imagenes/log.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://vrnnlyjwenupkaetaogw.supabase.co" crossorigin>
+<link rel="preconnect" href="https://dquvhvzifbpavzkdpvqq.supabase.co" crossorigin>
 <link rel="preconnect" href="https://esm.sh" crossorigin>
 <link rel="modulepreload" href="https://esm.sh/@supabase/supabase-js@2">
 
@@ -4677,11 +4679,12 @@ body{
 }
 </style>
 
-<script src="/urbanex-location.js?v=address"></script>
+<script src="../urbanex-location.js?v=address"></script>
 <style>
 .branches-section{margin:24px 0;padding:clamp(14px,2vw,24px);border:1px solid #e8d6ac;border-radius:20px;background:#fbf8f0;color:#173a54}
 .branches-section h2{font-family:Cinzel,Georgia,serif;margin:0 0 12px}.branch-filters,.branch-grid{display:grid;gap:12px}.branch-filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.branch-filters input,.branch-filters select{width:100%;padding:10px 12px;border:1px solid #d5dfe6;border-radius:20px;color:#173a54;background:#fff;font:inherit}.branch-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.branch-card{border:1px solid #e8d6ac;border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}.branch-card header{padding:13px 15px;color:#fff;background:#173a54;overflow-wrap:anywhere}.branch-card h3,.branch-card p{margin:0}.branch-card header p{font-size:.85em;color:#f2dfb5}.branch-card-body{display:grid;align-content:start;gap:8px;padding:14px;flex:1;overflow-wrap:anywhere}.branch-map-link{justify-self:start;border:1px solid #ddc18b;border-radius:20px;padding:6px 11px;background:#f9efd8;color:#173a54;font-weight:700}
 </style>
+<script src="../assets/js/france-language.js" defer></script>
 </head>
 
 <body>
@@ -4735,7 +4738,7 @@ body{
           <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"></path>
         </svg>
 
-        <span id="locationPickerLabel">Todo Ecuador</span>
+        <span id="locationPickerLabel">Toda Francia</span>
         <span class="location-picker-chevron" aria-hidden="true">⌄</span>
       </button>
 
@@ -4747,10 +4750,10 @@ body{
         <div class="location-picker-title">¿Dónde desea buscar?</div>
 
         <label class="location-picker-field" for="provinceSelect">
-          <span>Provincia</span>
+          <span>Departamento</span>
           <select
             id="provinceSelect"
-            aria-label="Seleccionar provincia"
+            aria-label="Seleccionar departamento"
           ></select>
         </label>
 
@@ -4758,7 +4761,7 @@ body{
           <span>Ciudad / cantón</span>
           <select
             id="citySelect"
-            aria-label="Seleccionar ciudad o cantón"
+            aria-label="Seleccionar comuna"
           ></select>
         </label>
 
@@ -4811,7 +4814,7 @@ body{
         <p id="businessDescription" class="hero-description"></p>
 
         <div class="meta">
-          <span id="businessCity">Loja</span>
+          <span id="businessCity">Francia</span>
           <span id="businessCategory">Categoría</span>
           <span id="openStatus" class="status">Estado</span>
         </div>
@@ -5028,7 +5031,7 @@ body{
 </section>
 <section id="businessBranches" class="branches-section" hidden aria-labelledby="branchesTitle">
     <h2 id="branchesTitle">Sucursales</h2>
-    <div class="branch-filters"><input id="branchSearch" type="search" aria-label="Buscar sucursal" placeholder="Buscar por nombre o dirección"><select id="branchProvince" aria-label="Filtrar sucursales por provincia"><option value="">Todas las provincias</option></select></div>
+    <div class="branch-filters"><input id="branchSearch" type="search" aria-label="Buscar sucursal" placeholder="Buscar por nombre o dirección"><select id="branchProvince" aria-label="Filtrar sucursales por departamento"><option value="">Todas las provincias</option></select></div>
     <p id="branchCount" role="status"></p><p id="branchEmpty" hidden>No hay sucursales para esta búsqueda.</p>
     <div id="branchCards" class="branch-grid"></div>
 </section>
@@ -5055,8 +5058,8 @@ body{
 
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const SUPABASE_URL='https://vrnnlyjwenupkaetaogw.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_ftfKaU4gg1csyZ0fGXW2Og_YOOLt9G7';
+const SUPABASE_URL='https://dquvhvzifbpavzkdpvqq.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_nZC-1_Sdwp2U7skIh8ZsXQ_sje2e89b';
 const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const $=id=>document.getElementById(id);let business=null,hours=[],products=[],promotions=[],reviews=[],selectedRating=0,extraImages=[];
 function esc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -5198,7 +5201,7 @@ function first(...values){return values.find(v=>v!==null&&v!==undefined&&String(
 function money(value){
 const n=Number(value||0);
 return n>0
-?new Intl.NumberFormat('es-EC',{style:'currency',currency:'USD',minimumFractionDigits:2}).format(n)
+?new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:2}).format(n)
 :'Consultar';
 }
 function normalizeExternalUrl(value){
@@ -5228,7 +5231,7 @@ logoLink.href=subcategoryUrlOf(business);
 logoLink.onclick=null;
 }
 $('businessName').textContent=business.name;
-$('businessCity').textContent=first(business.city,'Loja');
+$('businessCity').textContent=first(business.city,'Francia');
 $('businessCategory').textContent=categoryNameOf(business);
 $('categoryPill').textContent=`${categoryIconOf(business)} ${categoryNameOf(business)}`;
 $('businessDescription').textContent=first(
@@ -5258,7 +5261,7 @@ const weeklyHoursHtml=weekDays.map((day,index)=>{
   return `<div class="hero-company-hour-row${index===todayNumber?' is-today':''}"><b>${day}</b><span>${esc(label)}</span></div>`;
 }).join('');
 
-const cover=first(business.logo_url, business.cover_image, business.image_url, '/imagenes/Urba4.png');
+const cover=first(business.logo_url, business.cover_image, business.image_url, '../imagenes/Urba4.png');
 
 $('coverBox').innerHTML=`
 <div class="hero-company-card">
@@ -5279,7 +5282,7 @@ $('coverBox').innerHTML=`
   <div class="hero-company-info-grid">
     <div>
       <span>Ubicación</span>
-      <strong>${esc(first(business.city,'Loja'))}</strong>
+      <strong>${esc(first(business.city,'Francia'))}</strong>
     </div>
     <div>
       <span>Estado</span>
@@ -5315,7 +5318,7 @@ const lat=first(business.latitude,business.lat);
 const lng=first(business.longitude,business.lng);
 const query=(lat&&lng)
 ?`${lat},${lng}`
-:first(window.urbanexLocation.formatAddress(business.address),business.city,'Loja Ecuador');
+:first(window.urbanexLocation.formatAddress(business.address),business.city,'París, Francia');
 
 $('mapBtn').href=
 `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
@@ -5530,7 +5533,7 @@ function renderBranches(branches) {
         $('branchCount').textContent = shown.length === 1 ? '1 sucursal' : shown.length + ' sucursales';
         grid.innerHTML = shown.map(branch => {
             const place = [branch.city, branch.province].filter(Boolean).join(', ');
-            const mapLink = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([branch.address, place, 'Ecuador'].filter(Boolean).join(', '));
+            const mapLink = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([branch.address, place, 'Francia'].filter(Boolean).join(', '));
             const phone = String(branch.phone || '');
             const dial = phone.replace(/[^\d+]/g,'');
             return '<article class="branch-card"><header><h3>' + esc(branch.name) + '</h3>' + (place ? '<p>' + esc(place) + '</p>' : '') + '</header><div class="branch-card-body"><p>' + esc(branch.address) + '</p>' + (dial ? '<a href="tel:' + esc(dial) + '">' + esc(phone) + '</a>' : '') + '<a class="branch-map-link" href="' + esc(mapLink) + '" target="_blank" rel="noopener noreferrer">Cómo llegar</a></div></article>';
@@ -5577,7 +5580,7 @@ if (capacityResult.data) {
     const {kind,total,available,updated_at} = capacityResult.data;
     const unit = {rooms:'habitaciones',parking:'estacionamientos',slots:'cupos'}[kind] || 'cupos';
     $('availabilityCount').textContent = available + ' de ' + total + ' ' + unit + ' disponibles';
-    $('availabilityUpdated').textContent = 'Actualizado ' + new Date(updated_at).toLocaleString('es-EC',{timeZone:'America/Guayaquil'});
+    $('availabilityUpdated').textContent = 'Actualizado ' + new Date(updated_at).toLocaleString('fr-FR',{timeZone:'Europe/Paris'});
     $('publicAvailability').hidden = false;
 }
 renderProducts();
@@ -5697,32 +5700,7 @@ loadPage();
   const cancelButton = document.getElementById("locationPickerCancel");
   const applyButton = document.getElementById("locationPickerApply");
 
-  const provinces = [
-    "Azuay",
-    "Bolívar",
-    "Cañar",
-    "Carchi",
-    "Chimborazo",
-    "Cotopaxi",
-    "El Oro",
-    "Esmeraldas",
-    "Galápagos",
-    "Guayas",
-    "Imbabura",
-    "Loja",
-    "Los Ríos",
-    "Manabí",
-    "Morona Santiago",
-    "Napo",
-    "Orellana",
-    "Pastaza",
-    "Pichincha",
-    "Santa Elena",
-    "Santo Domingo de los Tsáchilas",
-    "Sucumbíos",
-    "Tungurahua",
-    "Zamora Chinchipe"
-  ];
+  const provinces = Object.keys(window.urbanexFranceDepartments).sort((a,b) => a.localeCompare(b,"fr"));
 
   const storageKey = "urbanex_location_header_v1";
 
@@ -5747,7 +5725,7 @@ loadPage();
 
     if (province === "__all__") {
       citySelect.innerHTML =
-        '<option value="__all__">Todo Ecuador</option>';
+        '<option value="__all__">Toda Francia</option>';
       citySelect.value = "__all__";
       citySelect.disabled = true;
       return;
@@ -5755,7 +5733,7 @@ loadPage();
 
     citySelect.disabled = false;
     citySelect.innerHTML =
-      '<option value="__province__">Toda la provincia de ' +
+      '<option value="__province__">Toda la departamento de ' +
       province.replace(/&/g, "&amp;").replace(/</g, "&lt;") +
       "</option>";
 
@@ -5769,7 +5747,7 @@ loadPage();
     if (!locationLabel) return;
 
     if (province === "__all__") {
-      locationLabel.textContent = "Todo Ecuador";
+      locationLabel.textContent = "Toda Francia";
       return;
     }
 
@@ -5785,7 +5763,7 @@ loadPage();
     const saved = readLocation();
 
     provinceSelect.innerHTML = [
-      '<option value="__all__">Todo Ecuador</option>',
+      '<option value="__all__">Toda Francia</option>',
       ...provinces.map(function (province) {
         const escaped = province
           .replace(/&/g, "&amp;")
