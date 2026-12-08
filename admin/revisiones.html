@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="fr">
 <head>
+<script src="../assets/js/france-geography.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Urbanex Admin - Revisiones</title>
@@ -322,15 +324,15 @@ input:focus{
     }
   };
   const mq=window.matchMedia("(max-width:720px)");
-  function hourEcuador(){
+  function hourFrance(){
     try{
-      const parts=new Intl.DateTimeFormat("es-EC",{timeZone:"America/Guayaquil",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+      const parts=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
       const h=parts.find(function(p){return p.type==="hour";});
       return h?Number(h.value):new Date().getHours();
     }catch(_){return new Date().getHours();}
   }
   function period(h){return h>=7&&h<13?"dia":(h>=13&&h<19?"tarde":"noche");}
-  function current(){return images[mq.matches?"celular":"desktop"][period(hourEcuador())];}
+  function current(){return images[mq.matches?"celular":"desktop"][period(hourFrance())];}
   function apply(){document.documentElement.style.setProperty("--urbanex-index-bg",'url("'+current()+'")');}
   apply();
   setInterval(apply,60000);
@@ -338,6 +340,7 @@ input:focus{
 })();
 </script>
 
+<script src="../assets/js/france-language.js" defer></script>
 </head>
 <body>
 <header class="header"><a class="logo" href="index.html"><img src="../imagenes/Urba4.png" alt="Urbanex"></a><nav class="nav"><a class="pill" href="index.html" aria-label="Volver al inicio del administrador"><span aria-hidden="true">←</span> Inicio</a><a class="pill" href="../index.html">Inicio</a><button id="logoutBtn" class="pill hidden" type="button">Cerrar sesión</button></nav></header>
@@ -346,7 +349,7 @@ input:focus{
 <section id="adminPanel" class="hidden"><section class="panel"><h2>Reseñas pendientes</h2><div id="reviewMessage" class="notice"></div><div id="pendingReviews" class="grid"></div></section><section class="panel"><h2>Solicitudes de autorización adicional</h2><div id="requestMessage" class="notice"></div><div id="editRequests" class="grid"></div></section></section></main>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const SUPABASE_URL='https://mlkynawsjqmawgxeuvks.supabase.co';const SUPABASE_ANON_KEY='sb_publishable_UyYcTuSIaLDbaD73wvwOfA_TbyFlRNv';const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const $=id=>document.getElementById(id);let user=null;
+const SUPABASE_URL='https://dquvhvzifbpavzkdpvqq.supabase.co';const SUPABASE_ANON_KEY='sb_publishable_nZC-1_Sdwp2U7skIh8ZsXQ_sje2e89b';const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const $=id=>document.getElementById(id);let user=null;
 function esc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}function show(id,text,type='ok'){const box=$(id);box.className='notice '+type;box.textContent=text;}
 async function init(){const {data}=await supabase.auth.getSession();user=data.session?.user||null;supabase.auth.onAuthStateChange((_e,session)=>{user=session?.user||null;render();});render();}
 async function render(){if(!user){$('loginPanel').classList.remove('hidden');$('adminPanel').classList.add('hidden');$('logoutBtn').classList.add('hidden');return;}$('loginPanel').classList.add('hidden');$('adminPanel').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');await Promise.all([loadReviews(),loadRequests()]);}
