@@ -7603,7 +7603,52 @@ body{
 }
 </style>
 
-<script src="assets/js/france-language.js?v=headline-2" defer></script>
+<style id="urbanex-france-home-layout">
+.portada .registro-contenedor[data-language-mount] {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+.portada .registro-contenedor[data-language-mount] .btn-registro {
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+}
+.portada .puerta-link::after { content: attr(data-label) !important; }
+@media (max-width: 640px) {
+    .portada .registro-contenedor[data-language-mount] {
+        top: 12px !important;
+        right: 10px !important;
+        max-width: calc(100% - 116px);
+        flex-wrap: nowrap;
+        gap: 5px;
+    }
+    .portada .registro-contenedor[data-language-mount] .btn-registro {
+        min-width: 0 !important;
+        min-height: 44px !important;
+        padding: 5px 7px !important;
+        font-size: 10px !important;
+        line-height: 1.18 !important;
+        letter-spacing: .02em !important;
+        white-space: normal !important;
+        text-align: center;
+    }
+    .portada .slogan-lateral h2 {
+        font-size: clamp(17px, 5.2vw, 23px) !important;
+        line-height: 1.17 !important;
+        letter-spacing: 0 !important;
+        text-wrap: balance;
+    }
+    .portada .item-caracteristica span {
+        font-size: clamp(9px, 2.7vw, 12px) !important;
+        line-height: 1.2 !important;
+        white-space: normal !important;
+    }
+    .pie-pagina p { line-height: 1.25 !important; }
+}
+</style>
+<script src="assets/js/france-language.js?v=mobile-3" defer></script>
 </head>
 
 <body>
@@ -7835,11 +7880,11 @@ body{
         </a>
     </div>
 
-    <div class="registro-contenedor">
+    <div class="registro-contenedor" data-language-mount>
         <a href="registro.html" class="btn-registro">Registre su negocio</a>
     </div>
 
-    <a href="boulevard.html" class="puerta-link"></a>
+    <a href="boulevard.html" class="puerta-link" data-label="Entrar al Boulevard" aria-label="Entrar al Boulevard"></a>
 </section>
 
 <footer class="pie-pagina">
