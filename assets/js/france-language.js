@@ -1,6 +1,31 @@
 (() => {
     'use strict';
     const entries = [
+        ["Urbanex - Mapa de negocios Urbanex","Urbanex – Carte des commerces","Urbanex – Business map"],
+        ["Mapa de negocios","Carte des commerces","Business map"],
+        ["Encuentre negocios y obtenga indicaciones para llegar.","Trouvez des commerces et obtenez un itinéraire.","Find local businesses and get directions."],
+        ["Negocio o dirección","Commerce ou adresse","Business or address"],
+        ["Mostrar mi ubicación","Afficher ma position","Show my location"],
+        ["negocios en el mapa","commerces sur la carte","businesses on the map"],
+        ["No se pudieron cargar los negocios.","Impossible de charger les commerces.","Could not load the businesses."],
+        ["Revise la conexión e intente nuevamente.","Vérifiez votre connexion et réessayez.","Check your connection and try again."],
+        ["Zoom in","Zoom avant","Zoom in"],
+        ["Zoom out","Zoom arrière","Zoom out"],
+        ["¿Dónde desea buscar?","Où souhaitez-vous chercher ?","Where would you like to search?"],
+        ["Ciudad / cantón","Commune","Municipality"],
+        ["Buscar aquí","Rechercher ici","Search here"],
+        ["Seleccionar departamento","Sélectionner un département","Select a department"],
+        ["Seleccionar comuna","Sélectionner une commune","Select a municipality"],
+        ["Cerca","À proximité","Nearby"],
+        ["No hay negocios destacados en esta ubicación.","Aucun établissement à la une dans cette zone.","No featured businesses in this area."],
+        ["Entrar","Entrer","Enter"],
+        ["Publicidad","Publicité","Advertising"],
+        ["Tienda en Urbanex","Boutique sur Urbanex","Shop on Urbanex"],
+        ["Gestión Urbanex","Gestion Urbanex","Urbanex management"],
+        ["Resumen ejecutivo","Synthèse","Executive summary"],
+        ["Ver detalle →","Voir les détails →","View details →"],
+        ["Indicadores comerciales, rendimiento de negocios y alertas operativas en un solo lugar.","Indicateurs commerciaux, performances des établissements et alertes opérationnelles au même endroit.","Commercial metrics, business performance and operational alerts in one place."],
+        ["Descubra negocios, productos y servicios cerca de usted","Découvrez les commerces, produits et services près de chez vous","Discover businesses, products and services near you"],
         ["Volver al Boulevard","Retour au Boulevard","Back to the Boulevard"],
         ["Filtro global","Vue du catalogue","Catalogue view"],
         ["Locales cercanos","Établissements à proximité","Nearby businesses"],
@@ -491,6 +516,45 @@
 ];
     const normalize = value => value.trim().replace(/\s+/g, ' ').toLocaleLowerCase('es');
     const translations = new Map(entries.map(row => [normalize(row[0]), row]));
+    const generatedPatterns = [];
+    const assetBase = new URL('.', document.currentScript.src);
+    const placeholder = /\s*ZZXVAR(\d+)QXZ\s*/g;
+    const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const cssOriginals = new WeakMap();
+
+    function registerTranslations(rows) {
+        for (const [es, fr, en] of rows) {
+            const key = normalize(es);
+            if (translations.has(key)) continue;
+            const fragments = es.split(placeholder);
+            if (fragments.length === 1) {
+                translations.set(key, [es, fr, en]);
+                continue;
+            }
+            const markers = [];
+            const pattern = fragments.map((fragment, index) => {
+                if (index % 2 === 0) return escapePattern(fragment);
+                markers.push(Number(fragment));
+                return '\\s*(.+?)\\s*';
+            }).join('');
+            if (!fragments.some((fragment, index) => index % 2 === 0 && /[a-záéíóúñ]{3}/i.test(fragment))) continue;
+            generatedPatterns.push([new RegExp('^' + pattern + '$', 'iu'), markers, [es, fr, en]]);
+        }
+    }
+
+    function translateStyles(rules) {
+        for (const rule of rules) {
+            if (rule.cssRules) translateStyles(rule.cssRules);
+            const style = rule.style;
+            const value = style?.getPropertyValue('content');
+            if (!value || !/^["'].*["']$/.test(value)) continue;
+            const original = cssOriginals.get(style) || value;
+            const text = original.slice(1, -1);
+            const translated = translate(text);
+            cssOriginals.set(style, original);
+            if (translated !== value.slice(1, -1)) style.setProperty('content', JSON.stringify(translated), style.getPropertyPriority('content'));
+        }
+    }
     const languages = {es:0, fr:1, en:2};
     const labels = {es:'Idioma', fr:'Langue', en:'Language'};
     const storageKey = 'urbanex-france-language';
@@ -502,8 +566,11 @@
     const originals = new WeakMap();
     const attributes = ['placeholder','aria-label','title','alt','data-label'];
     const translate = value => {
+        if (language === 'es' && normalize(value) === 'zoom in') return 'Acercar';
+        if (language === 'es' && normalize(value) === 'zoom out') return 'Alejar';
+        if (normalize(value) === 'ciudad / cantón' && language === 'es') return value.replace(value.trim(), 'Comuna');
         const row = translations.get(normalize(value));
-        if (row) return value.replace(value.trim(), row[languages[language]]);
+        if (row) return value.replace(value.trim(), () => row[languages[language]]);
         if (language === 'es') return value;
         const index = languages[language];
         const title = value.match(/^(Urbanex - )(.+)$/);
@@ -513,11 +580,21 @@
             [/^No fue posible obtener su ubicación precisa\. Se muestran negocios con ubicación registrada para (.+)\.$/, 'Position précise indisponible. Les établissements renseignés pour $1 sont affichés.', 'Precise location unavailable. Showing listed businesses for $1.'],
             [/^(\d+) comercios disponibles(.*)$/, '$1 établissements disponibles$2', '$1 businesses available$2'],
             [/^(\d+) locales?$/, '$1 établissements', '$1 businesses'],
+            [/^(\d+) ofertas?$/, '$1 offres', '$1 offers'],
             [/^(\d+) resultados?$/, '$1 résultats', '$1 results'],
             [/^(.*Urbanex\. )Desarrollado por(\s*)$/, '$1Développé par$2', '$1Developed by$2']
         ];
         for (const [pattern, fr, en] of patterns) {
             if (pattern.test(value)) return value.replace(pattern, index === 1 ? fr : en);
+        }
+        const plain = value.trim().replace(/\s+/g, ' ');
+        for (const [pattern, markers, translations] of generatedPatterns) {
+            const match = pattern.exec(plain);
+            if (!match) continue;
+            const translated = translations[index].replace(/ZZXVAR(\d+)QXZ/g, (_, position) => {
+                return match[markers.indexOf(Number(position)) + 1] || '';
+            });
+            return value.replace(value.trim(), () => translated);
         }
         return value;
     };
@@ -535,7 +612,11 @@
     function update(node) {
         if (node.nodeType === Node.TEXT_NODE) {
             if (!node.parentElement?.closest('script, style, textarea, [contenteditable], #urbanex-france-language')) {
-                translateValue(node, 'text', node.nodeValue, value => { node.nodeValue = value; });
+                translateValue(node, 'text', node.nodeValue, value => {
+                    const option = node.parentElement;
+                    if (option?.tagName === 'OPTION' && !option.hasAttribute('value')) option.value = option.text;
+                    node.nodeValue = value;
+                });
             }
             return;
         }
@@ -554,17 +635,21 @@
         select.add(new Option(name, code));
     }
     picker.append(label, select);
-    const mount = document.querySelector('[data-language-mount], .header-top > .back-link');
-    if (mount) {
+    const locationTools = document.querySelector('.header-top .user-tools');
+    const backLink = document.querySelector('.header-top > .back-link');
+    const footerText = document.querySelector('footer p');
+    if (locationTools) {
         picker.classList.add('urbanex-language-inline');
-        if (mount.matches('.back-link')) {
-            const actions = document.createElement('div');
-            actions.className = 'urbanex-page-actions';
-            mount.before(actions);
-            actions.append(picker, mount);
-        } else {
-            mount.prepend(picker);
-        }
+        locationTools.append(picker);
+    } else if (backLink) {
+        picker.classList.add('urbanex-language-inline');
+        const actions = document.createElement('div');
+        actions.className = 'urbanex-page-actions';
+        backLink.before(actions);
+        actions.append(picker, backLink);
+    } else if (footerText) {
+        picker.classList.add('urbanex-language-inline', 'urbanex-language-footer');
+        footerText.append(' ', picker);
     } else {
         document.body.prepend(picker);
     }
@@ -576,6 +661,9 @@
         const title = document.querySelector('title');
         if (title) update(title);
         update(document.body);
+        for (const sheet of document.styleSheets) {
+            try { translateStyles(sheet.cssRules); } catch {}
+        }
     }
     select.addEventListener('change', () => {
         language = select.value;
@@ -584,12 +672,154 @@
         window.dispatchEvent(new CustomEvent('urbanex:language-change', {detail:{language}}));
     });
     const css = document.createElement('style');
-    css.textContent = '#urbanex-france-language{position:fixed;z-index:2147483000;inset-inline-end:.7rem;bottom:calc(.7rem + env(safe-area-inset-bottom));display:flex;align-items:center;gap:.45rem;background:#111;color:#ffe0a1;padding:.35rem .55rem;border:1px solid #8b6c36;border-radius:.45rem;font:500 .8rem system-ui}#urbanex-france-language select{background:#171717;color:#fff;border:0;font:inherit;min-height:2rem}';
-    css.textContent += '#urbanex-france-language.urbanex-language-inline{position:static;flex:0 0 auto;min-height:44px;margin:0;padding:0;border:0;background:transparent}#urbanex-france-language.urbanex-language-inline span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#urbanex-france-language.urbanex-language-inline select{width:auto;max-width:106px;min-height:44px;padding:0 8px;border:1px solid rgba(229,193,88,.82);border-radius:999px;background:rgba(7,15,25,.9);color:#f4dc92;font:600 12px system-ui,sans-serif}@media(max-width:390px){#urbanex-france-language.urbanex-language-inline select{max-width:86px;padding-inline:5px;font-size:11px}}';
-    css.textContent += '.urbanex-page-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;min-width:0}';
+    css.textContent = `
+        #urbanex-france-language {
+            --language-ink: #17364a;
+            --language-accent: #8a641c;
+            --language-surface: rgba(255, 253, 247, .96);
+            --language-border: rgba(146, 111, 43, .24);
+            position: fixed;
+            inset-inline-end: 12px;
+            bottom: calc(12px + env(safe-area-inset-bottom));
+            z-index: 1000;
+            display: inline-flex;
+            align-items: center;
+            flex: 0 0 auto;
+            min-height: 44px;
+            color: var(--language-ink);
+            background: var(--language-surface);
+            border: 1px solid var(--language-border);
+            border-radius: 9px;
+        }
+        #urbanex-france-language.urbanex-language-inline {
+            position: relative;
+            inset: auto;
+            z-index: auto;
+            background: transparent;
+            border-color: transparent;
+        }
+        .urbanex-language-footer#urbanex-france-language {
+            --language-ink: currentColor;
+            --language-accent: #e5c158;
+            --language-surface: #17364a;
+            --language-border: rgba(229, 193, 88, .42);
+            border-inline-start-color: var(--language-border);
+            min-height: 24px;
+            margin-inline-start: 6px;
+            vertical-align: middle;
+            border-radius: 0;
+        }
+        #urbanex-france-language span {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+        #urbanex-france-language::after {
+            content: '';
+            position: absolute;
+            inset-inline-end: 11px;
+            top: calc(50% - 4px);
+            width: 5px;
+            height: 5px;
+            border-inline-end: 1.5px solid var(--language-accent);
+            border-block-end: 1.5px solid var(--language-accent);
+            transform: rotate(45deg);
+            pointer-events: none;
+        }
+        #urbanex-france-language select {
+            appearance: none;
+            min-height: 44px;
+            max-width: 100%;
+            padding: 0 25px 0 9px;
+            color: inherit;
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.2;
+            cursor: pointer;
+        }
+        #urbanex-france-language select:focus-visible {
+            outline: 2px solid var(--language-accent);
+            outline-offset: -3px;
+        }
+        #urbanex-france-language option {
+            background: var(--language-surface);
+            color: var(--language-ink);
+        }
+        #urbanex-france-language.urbanex-language-footer select {
+            min-height: 24px;
+            font-size: inherit;
+        }
+        #urbanex-france-language.urbanex-language-footer option { color: white; }
+        .user-tools:has(> #urbanex-france-language) { gap: 4px; }
+        .urbanex-page-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 4px 8px;
+            min-width: 0;
+        }
+        .urbanex-page-actions #urbanex-france-language {
+            color: var(--language-link-color, #173a54);
+            border: 1px solid var(--language-link-border, rgba(188, 143, 34, .42));
+            border-radius: var(--language-link-radius, 999px);
+            background: var(--language-link-background, rgba(255, 255, 255, .84));
+            min-height: 0;
+            box-shadow: var(--language-link-shadow, none);
+        }
+        .urbanex-page-actions #urbanex-france-language select {
+            min-height: 0;
+            padding-block: var(--language-link-padding, 7px);
+            padding-inline-start: 12px;
+            padding-inline-end: 25px;
+            font-size: var(--language-link-size, 13px);
+            font-weight: var(--language-link-weight, 700);
+            line-height: var(--language-link-line, 1.2);
+        }
+        @media (max-width: 390px) {
+            #urbanex-france-language select {
+                padding-inline-start: 5px;
+                padding-inline-end: 20px;
+                font-size: 11px;
+            }
+            #urbanex-france-language::after { inset-inline-end: 7px; }
+        }
+    `;
     document.head.append(css);
+    if (backLink && picker.parentElement.classList.contains('urbanex-page-actions')) {
+        const matchLink = () => {
+            const link = getComputedStyle(backLink);
+            const properties = {
+                color: link.color,
+                border: link.borderColor,
+                radius: link.borderRadius,
+                background: link.backgroundColor,
+                shadow: link.boxShadow,
+                padding: link.paddingBlockStart,
+                size: link.fontSize,
+                weight: link.fontWeight,
+                line: link.lineHeight
+            };
+            for (const [name, value] of Object.entries(properties)) picker.style.setProperty('--language-link-' + name, value);
+        };
+        matchLink();
+        new ResizeObserver(matchLink).observe(backLink);
+    }
     window.urbanexLocale = {get language(){return language;}, translate};
     apply();
+    fetch(new URL('france-extra-translations.json?v=locale-6', assetBase))
+        .then(response => {
+            if (!response.ok) throw new Error('Translation catalogue unavailable');
+            return response.json();
+        })
+        .then(rows => { registerTranslations(rows); apply(); })
+        .catch(() => {});
     new MutationObserver(records => {
         for (const record of records) {
             if (record.type === 'childList') {
@@ -598,5 +828,5 @@
                 update(record.target);
             }
         }
-    }).observe(document.body, {childList:true, subtree:true, characterData:true});
+    }).observe(document.body, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:attributes});
 })();
