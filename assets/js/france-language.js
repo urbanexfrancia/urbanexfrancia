@@ -1,6 +1,8 @@
 (() => {
     'use strict';
     const entries = [
+        ["NeoDat Consultores","NeoDat Consultores","NeoDat Consultores"],
+        ["propietario@correo.com","proprietaire@exemple.fr","owner@example.com"],
         ["Urbanex - Mapa de negocios Urbanex","Urbanex – Carte des commerces","Urbanex – Business map"],
         ["Mapa de negocios","Carte des commerces","Business map"],
         ["Encuentre negocios y obtenga indicaciones para llegar.","Trouvez des commerces et obtenez un itinéraire.","Find local businesses and get directions."],
@@ -640,7 +642,17 @@
     const footerText = document.querySelector('footer p');
     if (locationTools) {
         picker.classList.add('urbanex-language-inline');
-        locationTools.append(picker);
+        if (footerText) {
+            const compactHeader = matchMedia('(max-width: 640px)');
+            const placePicker = () => {
+                picker.classList.toggle('urbanex-language-footer', compactHeader.matches);
+                (compactHeader.matches ? footerText : locationTools).append(picker);
+            };
+            placePicker();
+            compactHeader.addEventListener('change', placePicker);
+        } else {
+            locationTools.append(picker);
+        }
     } else if (backLink) {
         picker.classList.add('urbanex-language-inline');
         const actions = document.createElement('div');
