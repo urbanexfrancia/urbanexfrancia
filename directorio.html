@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="fr">
 <head>
+<script src="assets/js/france-geography.js"></script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Directorio de Negocios - Urbanex</title>
-    <link rel="icon" type="image/png" href="/imagenes/log.png">
+    <link rel="icon" type="image/png" href="imagenes/log.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -167,6 +169,7 @@ a { color:inherit; text-decoration:none; }
 /* ── PIE ── */
 .pie-pagina { width:100%; height:24px; background:#000; color:#8c8c8c; font-size:11px; display:flex; justify-content:center; align-items:center; border-top:1px solid #1a1a1a; font-family:Arial,sans-serif; }
 </style>
+<script src="assets/js/france-language.js" defer></script>
 </head>
 <body>
 
@@ -185,7 +188,7 @@ a { color:inherit; text-decoration:none; }
 
 <section class="dir-hero">
     <h1>Directorio Completo</h1>
-    <p id="heroSub">Todos los comercios de Loja en un solo lugar</p>
+    <p id="heroSub">Todos los comercios de Francia en un solo lugar</p>
 </section>
 
 <div class="dir-layout">
@@ -255,12 +258,12 @@ a { color:inherit; text-decoration:none; }
 <!-- ============================================================
      SUPABASE — Reemplaza SUPABASE_URL y SUPABASE_ANON_KEY
      ============================================================ -->
-<script src="/urbanex-location.js"></script>
+<script src="urbanex-location.js"></script>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const SUPABASE_URL     = 'https://vrnnlyjwenupkaetaogw.supabase.co'; // ← cambia esto
-const SUPABASE_ANON_KEY = 'sb_publishable_ftfKaU4gg1csyZ0fGXW2Og_YOOLt9G7';                    // ← cambia esto
+const SUPABASE_URL     = 'https://dquvhvzifbpavzkdpvqq.supabase.co'; // ← cambia esto
+const SUPABASE_ANON_KEY = 'sb_publishable_nZC-1_Sdwp2U7skIh8ZsXQ_sje2e89b';                    // ← cambia esto
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -340,7 +343,7 @@ async function loadAll() {
         </button>`).join('');
 
     document.getElementById('heroSub').textContent =
-        `${state.all.length} comercios disponibles · ${[window.urbanexLocation.read().city, window.urbanexLocation.read().province].filter(part => part && !part.startsWith('__')).join(', ') || 'Todo Ecuador'}`;
+        `${state.all.length} comercios disponibles · ${[window.urbanexLocation.read().city, window.urbanexLocation.read().province].filter(part => part && !part.startsWith('__')).join(', ') || 'Toda Francia'}`;
 
     applyFilters();
 }
@@ -415,7 +418,7 @@ function renderPage() {
     }
 
     grid.innerHTML = page.map(b => {
-        const thumb = `<img src="${esc(b.logo_url || b.cover_image || '/imagenes/Urba4.png')}" alt="${esc(b.name)}" loading="lazy">`;
+        const thumb = `<img src="${esc(b.logo_url || b.cover_image || 'imagenes/Urba4.png')}" alt="${esc(b.name)}" loading="lazy">`;
         const rating = b._avgRating ? b._avgRating.toFixed(1) : '—';
 
         return `

@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="fr">
 <head>
+<script src="assets/js/france-geography.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Urbanex - Panel del Negocio</title>
 <link rel="icon" type="image/png" href="imagenes/log.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://vrnnlyjwenupkaetaogw.supabase.co" crossorigin>
+<link rel="preconnect" href="https://dquvhvzifbpavzkdpvqq.supabase.co" crossorigin>
 <link rel="preconnect" href="https://esm.sh" crossorigin>
 <link rel="modulepreload" href="https://esm.sh/@supabase/supabase-js@2">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -33,10 +35,11 @@
 .nav a:hover,.pill-btn:hover,.btn.secondary:hover{background:#fff3df;border-color:var(--gold)}
 input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </style>
-<script src="/urbanex-location.js?v=address"></script>
+<script src="urbanex-location.js?v=address"></script>
+<script src="assets/js/france-language.js" defer></script>
 </head>
 <body>
-<header class="header"><a class="logo" href="index.html"><img src="imagenes/Urba4.png" alt="Urbanex"></a><nav class="nav"><a href="index.html">Inicio</a><a href="boulevard.html">Boulevard</a><a href="/disponibilidad.html">Disponibilidad</a><button id="logoutBtn" class="pill-btn hidden" type="button">Cerrar sesión</button></nav></header>
+<header class="header"><a class="logo" href="index.html"><img src="imagenes/Urba4.png" alt="Urbanex"></a><nav class="nav"><a href="index.html">Inicio</a><a href="boulevard.html">Boulevard</a><a href="disponibilidad.html">Disponibilidad</a><button id="logoutBtn" class="pill-btn hidden" type="button">Cerrar sesión</button></nav></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">Panel comercial</div><h1>Gestión del negocio</h1><p>Los comercios aprobados pueden administrar su información y productos desde este panel. Cada negocio puede publicar máximo 4 productos, con máximo 3 imágenes por producto.</p></div><div><span id="ownerLabel" class="pill-btn">Sin sesión</span></div></section>
 <section id="passwordPanel" class="panel hidden">
@@ -53,7 +56,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 </section>
 <section id="loginPanel" class="panel"><div class="panel-head"><h2>Acceso del propietario</h2></div><div class="panel-body"><div id="loginMessage" class="notice"></div><div class="grid"><div class="field"><label for="loginEmail">Correo registrado del propietario</label><input id="loginEmail" type="email" placeholder="propietario@correo.com" autocomplete="email"></div><div class="field"><label for="loginPassword">Contraseña</label><input id="loginPassword" type="password" placeholder="Contraseña" autocomplete="current-password"></div><div class="field full" style="justify-content:end;"><button id="sendLoginBtn" class="btn" type="button">Ingresar al panel</button></div></div><p class="help" style="margin-top:10px;">Use el correo registrado y la contraseña que creó desde el enlace enviado por Urbanex.</p></div></section>
 <section id="managerPanel" class="hidden">
-<section class="panel"><div class="panel-head"><h2>Plan y período de prueba</h2><a id="upgradePlanBtn" class="btn secondary" href="mailto:urbanextiendas@gmail.com?subject=Activar%20plan%20pagado%20Urbanex">Mejorar plan</a></div>
+<section class="panel"><div class="panel-head"><h2>Plan y período de prueba</h2></div>
 <div class="panel-body"><div id="planMessage" class="notice"></div><div class="plan-grid">
 <div class="plan-metric"><strong id="planName">—</strong><span>Plan actual</span></div>
 <div class="plan-metric"><strong id="planStatus">—</strong><span>Estado</span></div>
@@ -89,8 +92,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const SUPABASE_URL = 'https://vrnnlyjwenupkaetaogw.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_ftfKaU4gg1csyZ0fGXW2Og_YOOLt9G7';
+const SUPABASE_URL = 'https://dquvhvzifbpavzkdpvqq.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_nZC-1_Sdwp2U7skIh8ZsXQ_sje2e89b';
 const PRODUCT_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/producto-negocio`;
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {

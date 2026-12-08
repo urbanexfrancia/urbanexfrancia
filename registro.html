@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="fr">
 <head>
+<script src="assets/js/france-geography.js"></script>
+
 <!-- Urbanex Registro-->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -11,7 +13,7 @@
 <link rel="icon" type="image/png" href="imagenes/log.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://vrnnlyjwenupkaetaogw.supabase.co" crossorigin>
+<link rel="preconnect" href="https://dquvhvzifbpavzkdpvqq.supabase.co" crossorigin>
 <link rel="preconnect" href="https://esm.sh" crossorigin>
 <style id="leaflet-inline-css">
 /* required styles */
@@ -1155,10 +1157,10 @@ select option,
     }
   };
   const mq=window.matchMedia("(max-width:720px)");
-  function hourEcuador(){
+  function hourFrance(){
     try{
-      const parts=new Intl.DateTimeFormat("es-EC",{
-        timeZone:"America/Guayaquil",
+      const parts=new Intl.DateTimeFormat("fr-FR",{
+        timeZone:"Europe/Paris",
         hour:"2-digit",
         hourCycle:"h23"
       }).formatToParts(new Date());
@@ -1172,7 +1174,7 @@ select option,
     return h>=7&&h<13?"dia":(h>=13&&h<19?"tarde":"noche");
   }
   function current(){
-    return images[mq.matches?"celular":"desktop"][period(hourEcuador())];
+    return images[mq.matches?"celular":"desktop"][period(hourFrance())];
   }
   let last="";
   function apply(){
@@ -1193,7 +1195,7 @@ select option,
 })();
 </script>
 
-<script src="/urbanex-location.js?v=address"></script>
+<script src="urbanex-location.js?v=address"></script>
 <style>#activityField[hidden],#availabilitySetupNote[hidden]{display:none}</style>
 <style>
 #selfRegistrationShell .nav .registration-access {
@@ -1205,6 +1207,7 @@ select option,
 #selfRegistrationShell .nav .registration-access:hover { background:#faf0d9; border-color:#ba8a2a; }
 #selfRegistrationShell .nav .registration-access:focus-visible { outline:2px solid #93690f; outline-offset:3px; }
 </style>
+<script src="assets/js/france-language.js" defer></script>
 </head>
 <body>
 <header class="header"><a class="brand" href="index.html"><img src="imagenes/Urba4.png" alt="Urbanex"></a><div class="header-links"><a class="pill" href="index.html">Inicio</a><a class="pill" href="boulevard.html">Boulevard</a></div></header>
@@ -1253,7 +1256,7 @@ select option,
   </div>
   <div class="assisted-list">
     <div class="assisted-item"><strong>1. Información del negocio</strong><p>Nombre del negocio, RUC opcional, correo del propietario, tipo de negocio, categoría y subcategoría cuando corresponda, descripción y si ofrece servicio a domicilio.</p></div>
-    <div class="assisted-item"><strong>2. Contacto y ubicación</strong><p>Provincia, ciudad o cantón, dirección exacta, ubicación del negocio, teléfono, WhatsApp y, si dispone, sitio web y red social.</p></div>
+    <div class="assisted-item"><strong>2. Contacto y ubicación</strong><p>Departamento, comuna, dirección exacta, ubicación del negocio, teléfono, WhatsApp y, si dispone, sitio web y red social.</p></div>
     <div class="assisted-item"><strong>3. Imágenes y documentos</strong><p>Logotipo, imagen de portada y fotografías legibles de la parte frontal y posterior de la cédula del propietario o responsable.</p></div>
     <div class="assisted-item"><strong>4. Horarios de atención</strong><p>Días en los que atiende el negocio y horarios de apertura y cierre. Si trabaja con jornada dividida, incluya ambos horarios.</p></div>
     <div class="assisted-item"><strong>5. Productos o servicios</strong><p>Si desea publicarlos desde el inicio, envíe hasta cuatro productos o servicios con nombre, descripción, precio o tarifa y, de ser posible, hasta tres fotografías por cada uno.</p></div>
@@ -1265,13 +1268,13 @@ select option,
         <strong>Envíe la información a NeoDat Consultores</strong>
         <p>Somos el administrador de Urbanex. Para agilizar el registro, puede enviarnos directamente por WhatsApp los datos, documentos e imágenes indicados anteriormente. También puede consultar nuestros servicios y datos institucionales en neodat.net.</p>
         <div class="assisted-contact-meta">
-          <span><b>WhatsApp:</b> +593 96 079 8571</span>
+
           <span><b>Sitio web:</b> neodat.net</span>
         </div>
         <div class="contact-note">Una vez recibida y revisada la información, NeoDat Consultores realizará el ingreso del negocio en Urbanex.</div>
       </div>
       <div class="assisted-actions">
-        <a class="contact-btn primary-contact" href="https://wa.me/593960798571?text=Hola%20NeoDat%20Consultores%2C%20deseo%20registrar%20mi%20negocio%20en%20Urbanex." target="_blank" rel="noopener noreferrer" aria-label="Enviar información por WhatsApp a NeoDat Consultores">Enviar por WhatsApp</a>
+
         <a class="contact-btn secondary-contact" href="https://neodat.net" target="_blank" rel="noopener noreferrer" aria-label="Visitar el sitio web de NeoDat Consultores">Visitar neodat.net</a>
       </div>
     </div>
@@ -1311,7 +1314,7 @@ select option,
 </div>
 <div class="field"><div class="field-label"><label for="category">Categoría</label><span class="required-star" title="Campo obligatorio" aria-label="Campo obligatorio">*</span></div><select id="category" required><option value="">Seleccione una categoría</option><option value="1">🍽️ Comida y Bebida</option><option value="2">🛍️ Comercio</option><option value="3">🔧 Servicios</option><option value="4">💊 Salud y Bienestar</option><option value="5">🎭 Entretenimiento</option><option value="6">🏨 Alojamiento</option></select><div class="help" id="categoryStatus">Categorías disponibles. La lista se actualizará automáticamente desde la plataforma.</div></div>
 <div class="field"><div class="field-label"><label for="subcategory">Subcategoría</label><span id="subcategoryMark"></span></div><select id="subcategory" disabled><option value="">Seleccione primero una categoría</option></select><div class="help" id="subcategoryHelp">Será obligatoria cuando la categoría tenga subcategorías.</div></div>
-<p id="availabilitySetupNote" class="field full" style="grid-column:1/-1" hidden>Cuando se apruebe el negocio, configure la capacidad y registre entradas y salidas desde <a href="/disponibilidad.html">Disponibilidad</a>.</p>
+<p id="availabilitySetupNote" class="field full" style="grid-column:1/-1" hidden>Cuando se apruebe el negocio, configure la capacidad y registre entradas y salidas desde <a href="disponibilidad.html">Disponibilidad</a>.</p>
 <div class="field full" id="activityField" hidden>
 <label id="activityLabel" for="activityDetail"></label>
 <input id="activityDetail" maxlength="160" disabled>
@@ -1323,13 +1326,13 @@ select option,
 </section>
 
 <section class="form-step" data-step="2">
-<div class="section-head"><div><h3>Contacto y ubicación</h3></div><p>Provincia y ciudad se seleccionan de la División Político-Administrativa 2025 del INEC.</p></div>
+<div class="section-head"><div><h3>Contacto y ubicación</h3></div><p>Departamento y ciudad se seleccionan de la División Político-Administrativa 2025 del INEC.</p></div>
 <div class="grid">
-<div class="field"><div class="field-label"><label for="province">Provincia</label><span class="required-star" title="Campo obligatorio" aria-label="Campo obligatorio">*</span></div><select id="province" required><option value="">Seleccione una provincia</option></select></div>
-<div class="field"><div class="field-label"><label for="city">Ciudad / cantón</label><span class="required-star" title="Campo obligatorio" aria-label="Campo obligatorio">*</span></div><select id="city" required disabled><option value="">Seleccione primero una provincia</option></select></div>
+<div class="field"><div class="field-label"><label for="province">Departamento</label><span class="required-star" title="Campo obligatorio" aria-label="Campo obligatorio">*</span></div><select id="province" required><option value="">Seleccione una departamento</option></select></div>
+<div class="field"><div class="field-label"><label for="city">Ciudad / cantón</label><span class="required-star" title="Campo obligatorio" aria-label="Campo obligatorio">*</span></div><select id="city" required disabled><option value="">Seleccione primero una departamento</option></select></div>
 <div class="field full" id="otherCityField" hidden><div class="field-label"><label for="other_city">Otra ciudad o localidad</label><span class="required-star" title="Campo obligatorio" aria-label="Campo obligatorio">*</span></div><input id="other_city" type="text" maxlength="100" placeholder="Escriba la ciudad o localidad"></div>
-<div class="field"><div class="field-label"><label for="phone_local">Teléfono</label></div><div class="prefix-input"><span>+593</span><input id="phone_local" type="tel" inputmode="numeric" maxlength="10" placeholder="72XXXXXX o 9XXXXXXXX"></div><div class="help">Ingrese el número sin el 0 inicial.</div></div>
-<div class="field"><div class="field-label"><label for="whatsapp_local">WhatsApp</label><span class="required-star" title="Campo obligatorio" aria-label="Campo obligatorio">*</span></div><div class="prefix-input"><span>+593</span><input id="whatsapp_local" type="tel" inputmode="numeric" maxlength="10" required placeholder="9XXXXXXXX"></div><div class="help">Ingrese el número móvil sin el 0 inicial.</div></div>
+<div class="field"><div class="field-label"><label for="phone_local">Teléfono</label></div><div class="prefix-input"><span>+33</span><input id="phone_local" type="tel" inputmode="numeric" maxlength="10" placeholder="72XXXXXX o 9XXXXXXXX"></div><div class="help">Ingrese el número sin el 0 inicial.</div></div>
+<div class="field"><div class="field-label"><label for="whatsapp_local">WhatsApp</label><span class="required-star" title="Campo obligatorio" aria-label="Campo obligatorio">*</span></div><div class="prefix-input"><span>+33</span><input id="whatsapp_local" type="tel" inputmode="numeric" maxlength="10" required placeholder="9XXXXXXXX"></div><div class="help">Ingrese el número móvil sin el 0 inicial.</div></div>
 <input id="website_domain" type="hidden" value="">
 <div class="field"><div class="field-label"><label for="social_network">Red social</label></div><select id="social_network"><option value="">Seleccione una red</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>LinkedIn</option><option>YouTube</option><option>X</option><option>Otra</option></select></div>
 <div class="field full"><div class="field-label"><label for="social_value">Dirección o usuario de la red social</label></div><input id="social_value" type="text" maxlength="220" placeholder="Ej.: urbanex.ec o https://instagram.com/urbanex.ec"><div class="help">Si selecciona una red, complete también este campo.</div></div>
@@ -1364,7 +1367,7 @@ select option,
 </div>
 </section>
 
-<div class="nav"><a class="registration-access" href="/negocio-panel.html">Ya tengo acceso <span aria-hidden="true">→</span></a><div class="nav-right"><button id="prevBtn" class="nav-btn" type="button" hidden>Anterior</button><button id="nextBtn" class="nav-btn primary" type="button">Siguiente</button><div><div id="submitState" class="submit-state">Enviando...</div><button id="submitBtn" class="nav-btn primary" type="submit" hidden>Enviar solicitud</button></div></div></div>
+<div class="nav"><a class="registration-access" href="negocio-panel.html">Ya tengo acceso <span aria-hidden="true">→</span></a><div class="nav-right"><button id="prevBtn" class="nav-btn" type="button" hidden>Anterior</button><button id="nextBtn" class="nav-btn primary" type="button">Siguiente</button><div><div id="submitState" class="submit-state">Enviando...</div><button id="submitBtn" class="nav-btn primary" type="submit" hidden>Enviar solicitud</button></div></div></div>
 </form>
 </section>
 </main>
@@ -1378,12 +1381,12 @@ select option,
 //# sourceMappingURL=leaflet.js.map
 </script>
 <script>
-const SUPABASE_URL='https://vrnnlyjwenupkaetaogw.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_ftfKaU4gg1csyZ0fGXW2Og_YOOLt9G7';
+const SUPABASE_URL='https://dquvhvzifbpavzkdpvqq.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_nZC-1_Sdwp2U7skIh8ZsXQ_sje2e89b';
 const EDGE_REGISTRATION_URL=`${SUPABASE_URL}/functions/v1/registrar-negocio`;
 const FALLBACK_CATEGORIES=[{"id":1,"name":"Comida y Bebida","icon":"🍽️","parent_id":null,"sort_order":1,"is_active":true},{"id":2,"name":"Comercio","icon":"🛍️","parent_id":null,"sort_order":2,"is_active":true},{"id":3,"name":"Servicios","icon":"🔧","parent_id":null,"sort_order":3,"is_active":true},{"id":4,"name":"Salud y Bienestar","icon":"💊","parent_id":null,"sort_order":4,"is_active":true},{"id":5,"name":"Entretenimiento","icon":"🎭","parent_id":null,"sort_order":5,"is_active":true},{"id":6,"name":"Alojamiento","icon":"🏨","parent_id":null,"sort_order":6,"is_active":true},{"id":7,"name":"Restaurantes","icon":"🍴","parent_id":1,"sort_order":1,"is_active":true},{"id":8,"name":"Cafeterías","icon":"☕","parent_id":1,"sort_order":2,"is_active":true},{"id":9,"name":"Pizzerías","icon":"🍕","parent_id":1,"sort_order":3,"is_active":true},{"id":10,"name":"Pollerías","icon":"🍗","parent_id":1,"sort_order":4,"is_active":true},{"id":11,"name":"Comida rápida","icon":"🍔","parent_id":1,"sort_order":5,"is_active":true},{"id":12,"name":"Heladerías","icon":"🍦","parent_id":1,"sort_order":6,"is_active":true},{"id":13,"name":"Bares","icon":"🍷","parent_id":1,"sort_order":7,"is_active":true},{"id":14,"name":"Panaderías","icon":"🥐","parent_id":1,"sort_order":8,"is_active":true},{"id":15,"name":"Ropa y Moda","icon":"👗","parent_id":2,"sort_order":1,"is_active":true},{"id":16,"name":"Calzado","icon":"👟","parent_id":2,"sort_order":2,"is_active":true},{"id":17,"name":"Electrónica","icon":"📱","parent_id":2,"sort_order":3,"is_active":true},{"id":18,"name":"Supermercados","icon":"🛒","parent_id":2,"sort_order":4,"is_active":true},{"id":19,"name":"Ferreterías","icon":"🛠️","parent_id":2,"sort_order":5,"is_active":true},{"id":20,"name":"Farmacias","icon":"💊","parent_id":2,"sort_order":6,"is_active":true},{"id":39,"name":"Electrodomésticos","icon":"🔌","parent_id":2,"sort_order":7,"is_active":true},{"id":21,"name":"Peluquerías","icon":"✂️","parent_id":3,"sort_order":1,"is_active":true},{"id":22,"name":"Mecánicas","icon":"🔧","parent_id":3,"sort_order":2,"is_active":true},{"id":23,"name":"Lavanderías","icon":"🧺","parent_id":3,"sort_order":3,"is_active":true},{"id":24,"name":"Imprentas","icon":"🖨️","parent_id":3,"sort_order":4,"is_active":true},{"id":25,"name":"Fotografía","icon":"📷","parent_id":3,"sort_order":5,"is_active":true},{"id":38,"name":"Consultoras","icon":"📊","parent_id":3,"sort_order":6,"is_active":true},{"id":26,"name":"Clínicas","icon":"🏥","parent_id":4,"sort_order":1,"is_active":true},{"id":27,"name":"Odontología","icon":"🦷","parent_id":4,"sort_order":2,"is_active":true},{"id":28,"name":"Ópticas","icon":"👓","parent_id":4,"sort_order":3,"is_active":true},{"id":29,"name":"Gimnasios","icon":"🏋️","parent_id":4,"sort_order":4,"is_active":true},{"id":30,"name":"Spas","icon":"💆","parent_id":4,"sort_order":5,"is_active":true},{"id":31,"name":"Cines","icon":"🎬","parent_id":5,"sort_order":1,"is_active":true},{"id":32,"name":"Canchas","icon":"⚽","parent_id":5,"sort_order":2,"is_active":true},{"id":33,"name":"Karaoke","icon":"🎤","parent_id":5,"sort_order":3,"is_active":true},{"id":34,"name":"Juegos","icon":"🎮","parent_id":5,"sort_order":4,"is_active":true},{"id":35,"name":"Hoteles","icon":"🏨","parent_id":6,"sort_order":1,"is_active":true},{"id":36,"name":"Hostales","icon":"🛏️","parent_id":6,"sort_order":2,"is_active":true},{"id":37,"name":"Cabañas","icon":"🏡","parent_id":6,"sort_order":3,"is_active":true},{"id":54,"name":"Parqueaderos","icon":"🚗","parent_id":3,"sort_order":1,"is_active":true}];
 const TURNSTILE_SITE_KEY='';
-const ECUADOR_LOCATIONS={"Azuay": ["Cuenca", "Girón", "Gualaceo", "Nabón", "Paute", "Pucara", "San Fernando", "Santa Isabel", "Sígsig", "Oña", "Chordeleg", "El Pan", "Sevilla de Oro", "Guachapala", "Camilo Ponce Enríquez"], "Bolívar": ["Guaranda", "Chillanes", "Chimbo", "Echeandía", "San Miguel", "Caluma", "Las Naves"], "Cañar": ["Azogues", "Biblián", "Cañar", "La Troncal", "El Tambo", "Déleg", "Suscal"], "Carchi": ["Tulcán", "Bolívar", "Espejo", "Mira", "Montúfar", "San Pedro de Huaca"], "Cotopaxi": ["Latacunga", "La Maná", "Pangua", "Pujili", "Salcedo", "Saquisilí", "Sigchos"], "Chimborazo": ["Riobamba", "Alausi", "Colta", "Chambo", "Chunchi", "Guamote", "Guano", "Pallatanga", "Penipe", "Cumandá"], "El Oro": ["Machala", "Arenillas", "Atahualpa", "Balsas", "Chilla", "El Guabo", "Huaquillas", "Marcabelí", "Pasaje", "Piñas", "Portovelo", "Santa Rosa", "Zaruma", "Las Lajas"], "Esmeraldas": ["Esmeraldas", "Eloy Alfaro", "Muisne", "Quinindé", "San Lorenzo", "Atacames", "Ríoverde"], "Guayas": ["Guayaquil", "Alfredo Baquerizo Moreno", "Balao", "Balzar", "Colimes", "Daule", "Durán", "El Empalme", "El Triunfo", "Milagro", "Naranjal", "Naranjito", "Palestina", "Pedro Carbo", "Samborondón", "Santa Lucía", "Salitre", "San Jacinto de Yaguachi", "Playas", "Simón Bolívar", "Coronel Marcelino Maridueña", "Lomas de Sargentillo", "Nobol", "General Antonio Elizalde", "Isidro Ayora"], "Imbabura": ["Ibarra", "Antonio Ante", "Cotacachi", "Otavalo", "Pimampiro", "San Miguel de Urcuquí"], "Loja": ["Loja", "Calvas", "Catamayo", "Celica", "Chaguarpamba", "Espíndola", "Gonzanamá", "Macará", "Paltas", "Puyango", "Saraguro", "Sozoranga", "Zapotillo", "Pindal", "Quilanga", "Olmedo"], "Los Ríos": ["Babahoyo", "Baba", "Montalvo", "Puebloviejo", "Quevedo", "Urdaneta", "Ventanas", "Vinces", "Palenque", "Buena Fé", "Valencia", "Mocache", "Quinsaloma"], "Manabí": ["Portoviejo", "Bolívar", "Chone", "El Carmen", "Flavio Alfaro", "Jipijapa", "Junín", "Manta", "Montecristi", "Paján", "Pichincha", "Rocafuerte", "Santa Ana", "Sucre", "Tosagua", "24 de Mayo", "Pedernales", "Olmedo", "Puerto López", "Jama", "Jaramijó", "San Vicente"], "Morona Santiago": ["Morona", "Gualaquiza", "Limón Indanza", "Palora", "Santiago", "Sucúa", "Huamboya", "San Juan Bosco", "Taisha", "Logroño", "Pablo Sexto", "Tiwintza", "Sevilla Don Bosco"], "Napo": ["Tena", "Archidona", "El Chaco", "Quijos", "Carlos Julio Arosemena Tola"], "Pastaza": ["Pastaza", "Mera", "Santa Clara", "Arajuno"], "Pichincha": ["Distrito Metropolitano de Quito", "Cayambe", "Mejia", "Pedro Moncayo", "Rumiñahui", "San Miguel de los Bancos", "Pedro Vicente Maldonado", "Puerto Quito"], "Tungurahua": ["Ambato", "Baños de Agua Santa", "Cevallos", "Mocha", "Patate", "Quero", "San Pedro de Pelileo", "Santiago de Píllaro", "Tisaleo"], "Zamora Chinchipe": ["Zamora", "Chinchipe", "Nangaritza", "Yacuambi", "Yantzaza", "El Pangui", "Centinela del Cóndor", "Palanda", "Paquisha"], "Galápagos": ["San Cristóbal", "Isabela", "Santa Cruz"], "Sucumbíos": ["Lago Agrio", "Gonzalo Pizarro", "Putumayo", "Shushufindi", "Sucumbíos", "Cascales", "Cuyabeno"], "Orellana": ["Francisco de Orellana", "Aguarico", "La Joya de los Sachas", "Loreto"], "Santo Domingo de los Tsáchilas": ["Santo Domingo"], "Santa Elena": ["Santa Elena", "La Libertad", "Salinas"]};
+const FRANCE_LOCATIONS=window.urbanexFranceDepartments;
 const MAX_FILE_BYTES=5*1024*1024;
 const MAX_TOTAL_BYTES=30*1024*1024;
 const MAX_PRODUCTS=4;
@@ -1404,7 +1407,7 @@ function clearMessage(){const box=$('formMessage');box.className='message';box.t
 function normalizeDigits(v){return String(v||'').replace(/\D/g,'').replace(/^0+/,'')}
 function normalizeRuc(v){return String(v||'').replace(/\D/g,'')}
 function validRuc(v){return /^\d{13}$/.test(normalizeRuc(v))}
-function buildEcuadorPhone(local,label,required){const digits=normalizeDigits(local);if(!digits){if(required)throw new Error(`Ingrese ${label}.`);return null}if(digits.length<8||digits.length>9)throw new Error(`${label} debe tener 8 o 9 dígitos después de +593.`);return `593${digits}`}
+function buildFrancePhone(local,label,required){const digits=normalizeDigits(local);if(!digits){if(required)throw new Error(`Ingrese ${label}.`);return null}const national=digits.replace(/^0/,"");if(!/^[1-9]\d{8}$/.test(national))throw new Error(`${label} debe tener 9 dígitos después de +33.`);return `33${national}`}
 function buildWebsite(v){let value=String(v||'').trim();if(!value)return null;value=value.replace(/^https?:\/\//i,'').replace(/^www\./i,'');if(!/^[a-z0-9.-]+\.[a-z]{2,}(?:\/.*)?$/i.test(value))throw new Error('Ingrese un sitio web válido, por ejemplo empresa.com.');return `https://www.${value}`}
 function buildSocial(network,value){const raw=String(value||'').trim();if(!network&&!raw)return null;if(!network||!raw)throw new Error('Seleccione la red social y complete su dirección o usuario.');if(/^https?:\/\//i.test(raw))return raw;const user=raw.replace(/^@/,'').replace(/^\//,'');const bases={Instagram:'https://instagram.com/',Facebook:'https://facebook.com/',TikTok:'https://tiktok.com/@',LinkedIn:'https://linkedin.com/in/',YouTube:'https://youtube.com/@',X:'https://x.com/'};return network==='Otra'?raw:(bases[network]||'')+user}
 function selectedCity(){return $('city').value==='__OTHER__'?$('other_city').value.trim():$('city').value}
@@ -1428,12 +1431,12 @@ function fieldInvalid(id,message){const el=$(id);if(el){el.focus();el.scrollInto
 function validateSelectedPhotoQuality(){return true}
 function validateStep(step){
 if(step===1){if(!$('name').value.trim())fieldInvalid('name','Ingrese el nombre del negocio.');if($('ruc').value.trim()&&!validRuc($('ruc').value))fieldInvalid('ruc','Ingrese un número de RUC válido de 13 dígitos.');if(!$('owner_email').checkValidity())fieldInvalid('owner_email','Ingrese un correo electrónico válido.');if(!$('business_type').value)fieldInvalid('business_type','Seleccione el tipo de negocio.');if(!$('category').value)fieldInvalid('category','Seleccione una categoría.');if(!$('subcategory').disabled&&!$('subcategory').value)fieldInvalid('subcategory','Seleccione una subcategoría.');if(!$('description').value.trim())fieldInvalid('description','Ingrese la descripción del negocio.');}
-if(step===2){if(!$('province').value)fieldInvalid('province','Seleccione una provincia.');if(!$('city').value)fieldInvalid('city','Seleccione una ciudad o cantón.');if($('city').value==='__OTHER__'&&!$('other_city').value.trim())fieldInvalid('other_city','Escriba la ciudad o localidad.');buildEcuadorPhone($('phone_local').value,'el teléfono',false);buildEcuadorPhone($('whatsapp_local').value,'el número de WhatsApp',true);buildWebsite($('website_domain').value);buildSocial($('social_network').value,$('social_value').value);if(!$('address').value.trim())fieldInvalid('address','Ingrese la dirección del negocio.');if(!$('latitude').value||!$('longitude').value)fieldInvalid('address','Seleccione la ubicación exacta en el mapa.');}
+if(step===2){if(!$('province').value)fieldInvalid('province','Seleccione una departamento.');if(!$('city').value)fieldInvalid('city','Seleccione una comuna.');if($('city').value==='__OTHER__'&&!$('other_city').value.trim())fieldInvalid('other_city','Escriba la ciudad o localidad.');buildFrancePhone($('phone_local').value,'el teléfono',false);buildFrancePhone($('whatsapp_local').value,'el número de WhatsApp',true);buildWebsite($('website_domain').value);buildSocial($('social_network').value,$('social_value').value);if(!$('address').value.trim())fieldInvalid('address','Ingrese la dirección del negocio.');if(!$('latitude').value||!$('longitude').value)fieldInvalid('address','Seleccione la ubicación exacta en el mapa.');}
 if(step===3){for(const id of ['cedula_front','cedula_back']){const file=$(id).files?.[0];if(!file)throw new Error('Cargue las fotografías frontal y posterior de la cédula.');}collectHours();}
 if(step===4){collectProducts();if(!$('accept_terms').checked||!$('accept_privacy').checked)throw new Error('Acepte las confirmaciones obligatorias antes de enviar.');}
 return true}
-function renderLocations(){const p=$('province');p.innerHTML='<option value="">Seleccione una provincia</option>'+Object.keys(ECUADOR_LOCATIONS).map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}
-function renderCities(){const prov=$('province').value,c=$('city');if(!prov){c.disabled=true;c.innerHTML='<option value="">Seleccione primero una provincia</option>';return}c.disabled=false;c.innerHTML='<option value="">Seleccione una ciudad / cantón</option>'+ECUADOR_LOCATIONS[prov].map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')+'<option value="__OTHER__">Otra ciudad o localidad</option>'}
+function renderLocations(){const p=$('province');p.innerHTML='<option value="">Seleccione una departamento</option>'+Object.keys(FRANCE_LOCATIONS).map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}
+function renderCities(){const prov=$('province').value,c=$('city');if(!prov){c.disabled=true;c.innerHTML='<option value="">Seleccione primero una departamento</option>';return}c.disabled=false;c.innerHTML='<option value="">Seleccione una ciudad / cantón</option>'+FRANCE_LOCATIONS[prov].map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')+'<option value="__OTHER__">Otra ciudad o localidad</option>'}
 function categoryLoadState(message, failed=false){
 const select=$('category');
 select.disabled=false;
@@ -1618,7 +1621,7 @@ if(map)return map;
 if(!window.L)throw new Error('No se pudo iniciar el componente del mapa.');
 const element=$('map');
 if(!element)throw new Error('No se encontró el contenedor del mapa.');
-map=L.map(element,{zoomControl:true,preferCanvas:true}).setView([-3.99313,-79.20422],13);
+map=L.map(element,{zoomControl:true,preferCanvas:true}).setView([46.603354,2.377068],6);
 addTileProvider(0);
 map.on('click',event=>setMarker(event.latlng.lat,event.latlng.lng));
 setTimeout(()=>map.invalidateSize(true),120);
@@ -1652,7 +1655,7 @@ setCoordinates(point[0],point[1]);
 map.setView(point,17);
 }
 function setCoordinates(lat,lng){$('latitude').value=Number(lat).toFixed(7);$('longitude').value=Number(lng).toFixed(7)}
-async function searchAddress(){ensureMapReady();const city=selectedCity(),province=$('province').value,address=$('address').value.trim();if(!province||!city||!address)return showMessage('error','Seleccione provincia, ciudad e ingrese la dirección antes de buscar.');try{const q=encodeURIComponent(`${address}, ${city}, ${province}, Ecuador`);const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${q}`,{headers:{'Accept-Language':'es'}});const data=await r.json();if(!data.length)throw new Error('No se encontró la dirección. Seleccione el punto manualmente.');setMarker(Number(data[0].lat),Number(data[0].lon))}catch(e){showMessage('error',e.message||'No se pudo buscar la dirección.')}}
+async function searchAddress(){ensureMapReady();const city=selectedCity(),province=$('province').value,address=$('address').value.trim();if(!province||!city||!address)return showMessage('error','Seleccione departamento, ciudad e ingrese la dirección antes de buscar.');try{const q=encodeURIComponent(`${address}, ${city}, ${province}, Francia`);const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=fr&q=${q}`,{headers:{'Accept-Language':window.urbanexLocale?.language || 'fr'}});const data=await r.json();if(!data.length)throw new Error('No se encontró la dirección. Seleccione el punto manualmente.');setMarker(Number(data[0].lat),Number(data[0].lon))}catch(e){showMessage('error',e.message||'No se pudo buscar la dirección.')}}
 function useMyLocation(){ensureMapReady();if(!navigator.geolocation)return showMessage('error','El navegador no permite obtener la ubicación.');navigator.geolocation.getCurrentPosition(p=>setMarker(p.coords.latitude,p.coords.longitude),()=>showMessage('error','No se pudo obtener la ubicación. Revise los permisos del navegador.'),{enableHighAccuracy:true,timeout:12000})}
 function photoWidget(def){
 const mark=def.required?'<span class="required-star" title="Campo obligatorio" aria-label="Campo obligatorio">*</span>':'';
@@ -1888,7 +1891,7 @@ item_type:itemType,
 name,
 description:$(`product_${idx}_description`).value.trim(),
 price,
-currency:'USD',
+currency:'EUR',
 is_on_sale:sale,
 sale_price:sale?salePrice:null,
 offer_label:sale?($(`product_${idx}_offer_label`).value.trim()||'Oferta Urbanex'):null,
@@ -1914,7 +1917,7 @@ serviceTotal?`Servicios: ${serviceTotal}`:''
 ].filter(Boolean).join(' · ')||'Sin productos ni servicios iniciales';
 const rows=[
 ['Negocio',`<p><strong>${esc($('name').value||'—')}</strong></p><p>RUC: ${esc(normalizeRuc($('ruc').value)||'—')}</p><p>Tipo: ${esc(businessTypeLabel())}</p><p>${esc(cat)} · ${esc(sub)}</p><p>${esc($('description').value||'—')}</p>`],
-['Contacto',`<p>${esc($('owner_email').value||'—')}</p><p>Teléfono: ${esc($('phone_local').value?'+593 '+normalizeDigits($('phone_local').value):'No registrado')}</p><p>WhatsApp: +593 ${esc(normalizeDigits($('whatsapp_local').value))}</p>`],
+['Contacto',`<p>${esc($('owner_email').value||'—')}</p><p>Teléfono: ${esc($('phone_local').value?'+33 '+normalizeDigits($('phone_local').value):'No registrado')}</p><p>WhatsApp: +33 ${esc(normalizeDigits($('whatsapp_local').value))}</p>`],
 ['Ubicación',`<p>${esc(selectedCity()||'—')}, ${esc($('province').value||'—')}</p><p>${esc($('address').value||'—')}</p>`],
 ['Presencia digital',`<p>Web: ${esc($('website_domain').value||'No registrada')}</p><p>Red social: ${esc($('social_network').value||'No registrada')} ${esc($('social_value').value||'')}</p>`],
 ['Archivos',`<p>Imagen del negocio: ${$('logo_image_file').files?.length?'Sí':'No'}</p><p>Cédulas: ${$('cedula_front').files?.length&&$('cedula_back').files?.length?'Completas':'Incompletas'}</p>`],
@@ -1923,7 +1926,7 @@ const rows=[
 $('reviewGrid').innerHTML=rows.map(([t,c])=>`<div class="review-card"><h4>${t}</h4>${c}</div>`).join('');
 }
 function totalFileBytes(){return [...form.querySelectorAll('input[type=file]')].reduce((sum,i)=>sum+(i.files?.[0]?.size||0),0)}
-async function submitForm(e){e.preventDefault();if(isSubmitting)return;if(photosProcessing){showMessage('error','Espere a que terminen de optimizarse las imágenes.');return;}clearMessage();try{for(let s=1;s<=4;s++)validateStep(s);const {categoryId,subcategoryId}={categoryId:$('category').value,subcategoryId:$('subcategory').disabled?null:$('subcategory').value};const phone=buildEcuadorPhone($('phone_local').value,'el teléfono',false),whatsapp=buildEcuadorPhone($('whatsapp_local').value,'el número de WhatsApp',true),website=buildWebsite($('website_domain').value),socialUrl=buildSocial($('social_network').value,$('social_value').value),hours=collectHours(),{products,files}=collectProducts();if(files.length+Number(Boolean($('logo_image_file').files?.length))>4)throw new Error('El plan gratuito permite 4 imágenes en total, incluida la imagen del negocio.');if(totalFileBytes()>MAX_TOTAL_BYTES)throw new Error('El peso total de las imágenes supera 30 MB.');const business={name:$('name').value.trim(),ruc:normalizeRuc($('ruc').value)||null,owner_email:$('owner_email').value.trim().toLowerCase(),business_type:$('business_type').value,category_id:categoryId,subcategory_id:subcategoryId,province:$('province').value,city:selectedCity(),address:window.urbanexLocation.formatAddress($('address').value),description:registrationDescription(),phone,whatsapp,website,social_network:$('social_network').value||null,social_url:socialUrl,latitude:Number($('latitude').value),longitude:Number($('longitude').value),delivery_available:$('delivery_available').checked};const data=new FormData();data.append('payload',JSON.stringify({business,hours,products}));data.append('company_website',$('company_website').value);for(const id of ['logo_image_file','cedula_front','cedula_back']){const f=$(id).files?.[0];if(f)data.append(id,f,f.name)}files.forEach(x=>data.append(x.key,x.file,x.file.name));if(window.turnstile&&turnstileWidgetId!==null){const token=window.turnstile.getResponse(turnstileWidgetId);if(token)data.append('turnstile_token',token)}isSubmitting=true;$('submitBtn').disabled=true;$('submitState').classList.add('visible');const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),120000);let response;try{response=await fetch(EDGE_REGISTRATION_URL,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`},body:data,signal:controller.signal})}finally{clearTimeout(timeout)}const result=await response.json().catch(()=>({}));if(!response.ok||!result.success)throw new Error(result.error||`No se pudo registrar. Código ${response.status}.`);formDirty=false;form.reset();qualityState.clear();fileUrls.forEach(URL.revokeObjectURL);fileUrls.clear();productCount=0;$('productsBox').innerHTML=`<div class="empty-products">${emptyOfferMessage()}</div>`;renderOfferSection();renderCities();renderSubcategories();renderSchedule();renderMainPhotos();if(map){if(marker){map.removeLayer(marker);marker=null}map.setView([-3.99313,-79.20422],13);setTimeout(()=>map.invalidateSize(true),80)}setStep(1);showMessage('ok','Solicitud enviada correctamente. Quedó pendiente de aprobación. El acceso se habilitará con el correo registrado.')}catch(err){console.error(err);showMessage('error',err?.name==='AbortError'?'La carga tardó demasiado. Revise su conexión.':err.message||'No se pudo enviar la solicitud.')}finally{isSubmitting=false;$('submitBtn').disabled=false;$('submitState').classList.remove('visible')}}
+async function submitForm(e){e.preventDefault();if(isSubmitting)return;if(photosProcessing){showMessage('error','Espere a que terminen de optimizarse las imágenes.');return;}clearMessage();try{for(let s=1;s<=4;s++)validateStep(s);const {categoryId,subcategoryId}={categoryId:$('category').value,subcategoryId:$('subcategory').disabled?null:$('subcategory').value};const phone=buildFrancePhone($('phone_local').value,'el teléfono',false),whatsapp=buildFrancePhone($('whatsapp_local').value,'el número de WhatsApp',true),website=buildWebsite($('website_domain').value),socialUrl=buildSocial($('social_network').value,$('social_value').value),hours=collectHours(),{products,files}=collectProducts();if(files.length+Number(Boolean($('logo_image_file').files?.length))>4)throw new Error('El plan gratuito permite 4 imágenes en total, incluida la imagen del negocio.');if(totalFileBytes()>MAX_TOTAL_BYTES)throw new Error('El peso total de las imágenes supera 30 MB.');const business={name:$('name').value.trim(),ruc:normalizeRuc($('ruc').value)||null,owner_email:$('owner_email').value.trim().toLowerCase(),business_type:$('business_type').value,category_id:categoryId,subcategory_id:subcategoryId,province:$('province').value,city:selectedCity(),address:window.urbanexLocation.formatAddress($('address').value),description:registrationDescription(),phone,whatsapp,website,social_network:$('social_network').value||null,social_url:socialUrl,latitude:Number($('latitude').value),longitude:Number($('longitude').value),delivery_available:$('delivery_available').checked};const data=new FormData();data.append('payload',JSON.stringify({business,hours,products}));data.append('company_website',$('company_website').value);for(const id of ['logo_image_file','cedula_front','cedula_back']){const f=$(id).files?.[0];if(f)data.append(id,f,f.name)}files.forEach(x=>data.append(x.key,x.file,x.file.name));if(window.turnstile&&turnstileWidgetId!==null){const token=window.turnstile.getResponse(turnstileWidgetId);if(token)data.append('turnstile_token',token)}isSubmitting=true;$('submitBtn').disabled=true;$('submitState').classList.add('visible');const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),120000);let response;try{response=await fetch(EDGE_REGISTRATION_URL,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`},body:data,signal:controller.signal})}finally{clearTimeout(timeout)}const result=await response.json().catch(()=>({}));if(!response.ok||!result.success)throw new Error(result.error||`No se pudo registrar. Código ${response.status}.`);formDirty=false;form.reset();qualityState.clear();fileUrls.forEach(URL.revokeObjectURL);fileUrls.clear();productCount=0;$('productsBox').innerHTML=`<div class="empty-products">${emptyOfferMessage()}</div>`;renderOfferSection();renderCities();renderSubcategories();renderSchedule();renderMainPhotos();if(map){if(marker){map.removeLayer(marker);marker=null}map.setView([46.603354,2.377068],6);setTimeout(()=>map.invalidateSize(true),80)}setStep(1);showMessage('ok','Solicitud enviada correctamente. Quedó pendiente de aprobación. El acceso se habilitará con el correo registrado.')}catch(err){console.error(err);showMessage('error',err?.name==='AbortError'?'La carga tardó demasiado. Revise su conexión.':err.message||'No se pudo enviar la solicitud.')}finally{isSubmitting=false;$('submitBtn').disabled=false;$('submitState').classList.remove('visible')}}
 function loadTurnstile(){if(!TURNSTILE_SITE_KEY)return;$('turnstileWrap').hidden=false;const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.onload=()=>{turnstileWidgetId=window.turnstile.render('#turnstileWidget',{sitekey:TURNSTILE_SITE_KEY,theme:'dark'})};document.head.appendChild(s)}
 $('nextBtn').onclick=()=>{try{validateStep(currentStep);setStep(currentStep+1)}catch(e){showMessage('error',e.message)}};$('prevBtn').onclick=()=>setStep(currentStep-1);document.querySelectorAll('.step-button').forEach(b=>b.onclick=()=>{const n=Number(b.dataset.step);if(n<=highestStep)setStep(n)});$('province').onchange=()=>{renderCities();$('otherCityField').hidden=true};$('city').onchange=()=>{$('otherCityField').hidden=$('city').value!=='__OTHER__'};$('business_type').onchange=renderOfferSection;
 $('category').onchange=()=>{renderSubcategories();updateActivity();};

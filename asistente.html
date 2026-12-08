@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="fr">
 <head>
+<script src="assets/js/france-geography.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Urbanex · Asistente de voz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://vrnnlyjwenupkaetaogw.supabase.co" crossorigin>
+<link rel="preconnect" href="https://dquvhvzifbpavzkdpvqq.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -191,6 +193,7 @@
     header{ flex-direction:column; align-items:flex-start; gap:10px; }
   }
 </style>
+<script src="assets/js/france-language.js" defer></script>
 </head>
 <body>
 
@@ -240,13 +243,13 @@
   </div>
 </main>
 
-<script src="/urbanex-location.js"></script>
+<script src="urbanex-location.js"></script>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 /* ============ CONEXIÓN REAL A SUPABASE DE URBANEX ============ */
-const SUPABASE_URL = 'https://vrnnlyjwenupkaetaogw.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_ftfKaU4gg1csyZ0fGXW2Og_YOOLt9G7';
+const SUPABASE_URL = 'https://dquvhvzifbpavzkdpvqq.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_nZC-1_Sdwp2U7skIh8ZsXQ_sje2e89b';
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const BUSINESS_SELECT = `
@@ -565,7 +568,7 @@ async function buscarProductos(rawText){
 
 function formatPrecio(p){
   if (p.price === null || p.price === undefined) return '';
-  const symbol = (p.currency && p.currency.length <= 3) ? (p.currency === 'USD' ? '$' : p.currency) : (p.currency || '$');
+  const symbol = (p.currency && p.currency.length <= 3) ? (p.currency === 'EUR' ? '$' : p.currency) : (p.currency || '$');
   const base = `${symbol}${Number(p.price).toFixed(2)}`;
   if (p.is_on_sale && p.sale_price !== null && p.sale_price !== undefined) {
     return `${symbol}${Number(p.sale_price).toFixed(2)} (antes ${base})`;
@@ -787,7 +790,7 @@ let recognition = null, listening = false;
 
 if (SpeechRecognition) {
   recognition = new SpeechRecognition();
-  recognition.lang = 'es-EC';
+  recognition.lang = 'fr-FR';
   recognition.continuous = false;
   recognition.interimResults = true;
 

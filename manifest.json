@@ -1,14 +1,14 @@
 {
   "name": "Urbanex — Ecosistema Comercial",
   "short_name": "Urbanex",
-  "description": "Todos los comercios de Loja en un solo lugar",
-  "start_url": "/index.html",
-  "scope": "/",
+  "description": "Todos los comercios de Francia en un solo lugar",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#000000",
-  "lang": "es",
+  "lang": "fr",
   "categories": [
     "shopping",
     "local",
@@ -16,13 +16,13 @@
   ],
   "icons": [
     {
-      "src": "/imagenes/Urba4.png",
+      "src": "./imagenes/Urba4.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/imagenes/Urba4.png",
+      "src": "./imagenes/Urba4.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
@@ -30,7 +30,7 @@
   ],
   "screenshots": [
     {
-      "src": "/imagenes/Boulevard.png",
+      "src": "./imagenes/Boulevard.png",
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
@@ -45,7 +45,7 @@
       "url": "/boulevard.html",
       "icons": [
         {
-          "src": "/imagenes/Urba4.png",
+          "src": "./imagenes/Urba4.png",
           "sizes": "192x192",
           "type": "image/png"
         }

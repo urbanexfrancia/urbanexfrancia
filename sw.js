@@ -3,8 +3,9 @@
 // Estrategia: Network First con fallback a cache
 // ============================================================
 
-const CACHE_NAME    = 'urbanex-v13';
-const CACHE_STATIC  = 'urbanex-static-v13';
+const CACHE_NAME    = 'urbanex-france-v14';
+const CACHE_STATIC  = 'urbanex-france-static-v14';
+const appUrl = path => new URL(path.replace(/^\//, ''), self.registration.scope).href;
 
 // Archivos que se cachean al instalar (shell de la app)
 const STATIC_ASSETS = [
@@ -15,6 +16,8 @@ const STATIC_ASSETS = [
     '/imagenes/Urba4.png',
     '/imagenes/Boulevard.png',
     '/manifest.json',
+    '/assets/js/france-geography.js',
+    '/assets/js/france-language.js',
     // Fuentes Google (se cachean en runtime)
 ];
 
@@ -31,7 +34,7 @@ self.addEventListener('install', event => {
             .then(cache => cache.addAll(STATIC_ASSETS.filter(url => {
                 // Ignorar errores en archivos opcionales
                 return true;
-            })))
+            }).map(appUrl)))
             .then(() => self.skipWaiting())
             .catch(err => {
                 console.warn('[SW] Install cache parcial:', err);
@@ -46,7 +49,7 @@ self.addEventListener('activate', event => {
         caches.keys().then(keys =>
             Promise.all(
                 keys
-                    .filter(k => k !== CACHE_NAME && k !== CACHE_STATIC)
+                    .filter(k => k.startsWith('urbanex-france-') && k !== CACHE_NAME && k !== CACHE_STATIC)
                     .map(k => caches.delete(k))
             )
         ).then(() => self.clients.claim())
@@ -64,7 +67,8 @@ self.addEventListener('fetch', event => {
     // El formulario de registro siempre debe solicitar la versión más reciente.
     if (
         url.origin === self.location.origin &&
-        (url.pathname === '/registro.html' || (url.pathname === '/registro-v12.html' || url.pathname === '/registro-v13.html'))
+        ['/registro.html', '/registro-v12.html', '/registro-v13.html']
+            .some(path => url.pathname === new URL(appUrl(path)).pathname)
     ) {
         event.respondWith(networkFresh(request));
         return;
@@ -165,13 +169,13 @@ async function networkFirstWithOfflineFallback(request) {
 
         // Fallback: si pide una página de negocio, devolver la shell
         const url = new URL(request.url);
-        if (url.pathname.startsWith('/business')) {
-            const shell = await caches.match('/business/index.html');
+        if (url.href.startsWith(appUrl('/business/'))) {
+            const shell = await caches.match(appUrl('/business/index.html'));
             if (shell) return shell;
         }
 
         // Fallback final: boulevard
-        const boulevard = await caches.match('/boulevard.html');
+        const boulevard = await caches.match(appUrl('/boulevard.html'));
         if (boulevard) return boulevard;
 
         // Sin caché: página offline inline
@@ -204,7 +208,7 @@ function offlinePage() {
     <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
     <h1>Sin conexión</h1>
     <p>No hay conexión a internet.<br>Algunas páginas visitadas antes<br>pueden estar disponibles.</p>
-    <a href="/boulevard.html">Ir al Boulevard</a>
+    <a href="${appUrl('/boulevard.html')}">Ir al Boulevard</a>
 </body>
 </html>`;
 }
