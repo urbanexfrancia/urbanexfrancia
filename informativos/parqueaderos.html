@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="fr">
 <head>
+<script src="../assets/js/france-geography.js"></script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Urbanex - Parqueaderos</title>
@@ -8,7 +10,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://vrnnlyjwenupkaetaogw.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://dquvhvzifbpavzkdpvqq.supabase.co" crossorigin>
     <link rel="preconnect" href="https://esm.sh" crossorigin>
     <link rel="modulepreload" href="https://esm.sh/@supabase/supabase-js@2">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -420,6 +422,7 @@
         }
     </style>
     <link rel="stylesheet" href="urbanex-boulevard-palette.css">
+<script src="../assets/js/france-language.js" defer></script>
 </head>
 <body>
 
@@ -439,7 +442,7 @@
                 Parqueaderos publicados por empresas registradas en Urbanex. Aquí se muestran los lugares disponibles,
                 la capacidad total, la tarifa, la dirección y la última actualización informada por cada establecimiento.
             </p>
-            <div class="location-note">Ubicación seleccionada: <strong id="locationLabel">Todo Ecuador</strong></div>
+            <div class="location-note">Ubicación seleccionada: <strong id="locationLabel">Toda Francia</strong></div>
         </div>
         <div class="total-card">
             <strong id="totalAvailable">—</strong>
@@ -463,12 +466,12 @@
 
 <footer class="footer"><p>&copy; <span id="currentYear"></span> Urbanex. Desarrollado por <a href="https://neodat.net" target="_blank" rel="noopener noreferrer">NeoDat Consultores</a>.</p></footer>
 
-<script src="/urbanex-location.js?v=address"></script>
+<script src="../urbanex-location.js?v=address"></script>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const SUPABASE_URL = 'https://vrnnlyjwenupkaetaogw.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_ftfKaU4gg1csyZ0fGXW2Og_YOOLt9G7';
+const SUPABASE_URL = 'https://dquvhvzifbpavzkdpvqq.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_nZC-1_Sdwp2U7skIh8ZsXQ_sje2e89b';
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const LOCATION_KEY = 'urbanex_location_selection_v1';
@@ -504,9 +507,9 @@ function normalizeText(value) {
 function money(value) {
     const number = Number(value);
     if (value == null || !Number.isFinite(number) || number < 0) return 'Consultar';
-    return new Intl.NumberFormat('es-EC', {
+    return new Intl.NumberFormat('fr-FR', {
         style: 'currency',
-        currency: 'USD',
+        currency: 'EUR',
         minimumFractionDigits: 2
     }).format(number);
 }
@@ -525,7 +528,7 @@ function savedLocation() {
 
 function currentLocationLabel() {
     const location = savedLocation();
-    if (location.province === '__all__') return 'Todo Ecuador';
+    if (location.province === '__all__') return 'Toda Francia';
     if (location.city && !['__all__', '__province__'].includes(location.city)) return `${location.city}, ${location.province}`;
     return location.province;
 }
@@ -544,8 +547,8 @@ function updatedText(value) {
     if (!value) return 'Sin actualización registrada';
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return 'Sin actualización registrada';
-    return 'Actualizado ' + new Intl.DateTimeFormat('es-EC', {
-        timeZone: 'America/Guayaquil',
+    return 'Actualizado ' + new Intl.DateTimeFormat('fr-FR', {
+        timeZone: 'Europe/Paris',
         dateStyle: 'short',
         timeStyle: 'short'
     }).format(date);
@@ -555,7 +558,7 @@ function cityGroupName(item) {
     const city = String(item.city || '').trim();
     const province = String(item.province || '').trim();
     if (city && province) return `${city} · ${province}`;
-    return city || province || 'Ecuador';
+    return city || province || 'Francia';
 }
 
 function renderResults() {

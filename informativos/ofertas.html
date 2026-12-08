@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="fr">
 <head>
+<script src="../assets/js/france-geography.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Urbanex - Ofertas</title>
 <link rel="icon" type="image/png" href="../imagenes/log.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://vrnnlyjwenupkaetaogw.supabase.co" crossorigin>
+<link rel="preconnect" href="https://dquvhvzifbpavzkdpvqq.supabase.co" crossorigin>
 <link rel="preconnect" href="https://esm.sh" crossorigin>
 <link rel="modulepreload" href="https://esm.sh/@supabase/supabase-js@2">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,16 +24,17 @@
 @media(max-width:720px){.header-top{height:auto;padding:10px 12px;gap:8px;flex-direction:column}.hero{grid-template-columns:1fr;padding:20px}.total-card{width:100%}.toolbar{grid-template-columns:1fr}.category-select{width:100%}.offer-grid{grid-template-columns:1fr}.page-wrap{width:min(100% - 20px,1120px)}}
 </style>
     <link rel="stylesheet" href="urbanex-boulevard-palette.css">
+<script src="../assets/js/france-language.js" defer></script>
 </head>
 <body>
 <header class="header-top"><a href="../boulevard.html" class="brand-box" title="Volver al Boulevard"><img src="../imagenes/Urba4.png" alt="Logo Urbanex" fetchpriority="high" decoding="async"></a><a class="back-link" href="../boulevard.html">Volver al Boulevard</a></header>
 <main class="page-wrap"><section class="hero"><div><div class="eyebrow">Filtro global</div><h1>Ofertas</h1><p>Productos en oferta publicados por negocios aprobados en Urbanex.</p></div><div class="total-card"><strong id="totalResults">0</strong><span>Ofertas</span></div></section><section class="toolbar"><input type="search" id="globalSearch" class="search-input" placeholder="Buscar producto o negocio..." autocomplete="off"><select id="categoryFilter" class="category-select"><option value="todas">Todas las categorías</option></select></section><div id="loadingState" class="loading-state">Cargando ofertas...</div><div id="resultsContainer"></div><div id="emptyState" class="empty-state hidden"></div></main>
 <footer class="footer"><p>&copy; <span id="currentYear"></span> Urbanex. Desarrollado por <a href="https://neodat.net" target="_blank" rel="noopener noreferrer">NeoDat Consultores</a>.</p></footer>
-<script src="/urbanex-location.js"></script>
+<script src="../urbanex-location.js"></script>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const SUPABASE_URL='https://vrnnlyjwenupkaetaogw.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_ftfKaU4gg1csyZ0fGXW2Og_YOOLt9G7';
+const SUPABASE_URL='https://dquvhvzifbpavzkdpvqq.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_nZC-1_Sdwp2U7skIh8ZsXQ_sje2e89b';
 const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const resultsContainer=document.getElementById('resultsContainer');
 const emptyState=document.getElementById('emptyState');

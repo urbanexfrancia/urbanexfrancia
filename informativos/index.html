@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="fr">
 <head>
+<script src="../assets/js/france-geography.js"></script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="pageTitle">Urbanex</title>
-    <link rel="icon" type="image/png" href="/imagenes/log.png">
+    <link rel="icon" type="image/png" href="../imagenes/log.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -298,6 +300,7 @@
         }
     </style>
     <link rel="stylesheet" href="urbanex-boulevard-palette.css">
+<script src="../assets/js/france-language.js" defer></script>
 </head>
 
 <body>
@@ -363,8 +366,8 @@
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const SUPABASE_URL = 'https://mlkynawsjqmawgxeuvks.supabase.co';   // ← cambia esto
-const SUPABASE_ANON_KEY = 'sb_publishable_UyYcTuSIaLDbaD73wvwOfA_TbyFlRNv';                  // ← cambia esto
+const SUPABASE_URL = 'https://dquvhvzifbpavzkdpvqq.supabase.co';   // ← cambia esto
+const SUPABASE_ANON_KEY = 'sb_publishable_nZC-1_Sdwp2U7skIh8ZsXQ_sje2e89b';                  // ← cambia esto
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -414,7 +417,7 @@ function parseScheduleTimeToMinutes(value) {
 }
 
 function ecuadorClockNow() {
-    const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/Guayaquil',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    const parts = new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
     const values = Object.fromEntries(parts.map(part => [part.type,part.value]));
     const dayMap = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
     return {day:dayMap[values.weekday] ?? new Date().getDay(),minutes:Number(values.hour||0)*60+Number(values.minute||0)};
